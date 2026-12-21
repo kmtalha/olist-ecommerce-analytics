@@ -33,6 +33,7 @@ E-commerce marketplaces often grow top-line GMV while quietly losing long-term v
 - **Multi-Item Fulfillment Bottleneck:** Permutation importance on an out-of-time `HistGradientBoosting` classifier and an HC3 robust OLS regression (`-0.34★` per extra item) revealed that multi-item orders are the #1 non-linear driver of low reviews. Even on **on-time deliveries**, `office_furniture` (`2.01` avg items/order) averages only `3.62★`, compared to `4.60★` for on-time `books_general_interest`.
 - **EMI Confounding Check:** Raw comparisons showed slightly lower ratings on EMI orders (`4.12★` vs `4.22★`), but controlling for late delivery, lead time, order value, and item count in an HC3 OLS model shrank the EMI coefficient by over two-thirds (`-0.0969` → `-0.0317`), showing fulfillment complexity on large orders—not installment payments—drives lower ratings.
 - **Right-Censoring Cohort Check:** Restricting retention analysis to buyers with at least 180 days of observation (`n = 55,523`) confirms that a delayed first delivery reduces repeat conversion (`4.04%` on-time vs `3.19%` late, `p = 0.0068`).
+- **Seller SLA Concentration:** Across `2,970` active delivered sellers (`425` with `>= 50` orders), the worst high-volume sellers experience **`25.0%–30.14%` late delivery rates** (nearly 4x the `8.11%` marketplace average), dragging their ratings down to `3.03★–3.14★` (`sql/05_seller_sla_and_cohort_heatmap.sql`).
 
 ---
 
@@ -52,6 +53,10 @@ Open [`powerbi/Olist_Executive_Dashboard.pbip`](powerbi/Olist_Executive_Dashboar
 | :---: | :---: |
 | ![Monthly Revenue and Late Rate](images/01_monthly_revenue_and_late_rate.png) | ![Top and Worst Categories](images/03_top_and_worst_categories.png) |
 
+| RFM Customer Value & Win-Back Segments (`40.04%` At-Risk GMV) | Regional Logistics Friction (Lead Time vs. Rating) |
+| :---: | :---: |
+| ![RFM Customer Segmentation](images/07_rfm_customer_segments.png) | ![Regional Logistics Friction](images/06_regional_logistics_and_review.png) |
+
 ---
 
 ## Data Modeling & SQL Architecture
@@ -62,7 +67,7 @@ flowchart LR
 (src/clean_data.py)"]
     ETL --> STAR["10-Table Star Schema
 (5 Dims + 5 Facts, R$ 0.00 Diff)"]
-    STAR --> SQL["sql/ (4 SQL Modules:
+    STAR --> SQL["sql/ (5 SQL Modules:
 Star Schema, Window, Pareto, RFM)"]
     STAR --> EDA["src/eda_analysis.py
 (SciPy, HC3 OLS, RFM & Temporal ML)"]
@@ -88,7 +93,7 @@ olist-ecommerce-analytics/
 ├── data/
 │   ├── README.md                             # Kaggle download instructions
 │   └── processed/state/                      # Summary JSON metrics (raw/star CSVs gitignored)
-├── sql/                                      # 4 commented SQL modules (Star Schema, Window, Pareto, RFM)
+├── sql/                                      # 5 commented SQL modules (Star Schema, Window, Pareto, RFM, Seller SLA & Cohort Matrix)
 ├── src/                                      # Reproducible Python pipeline (clean, eda, charts, excel)
 ├── notebooks/
 │   └── 01_eda_and_modeling.ipynb             # Executed Jupyter Notebook with inline charts
@@ -101,7 +106,7 @@ olist-ecommerce-analytics/
 ├── reports/
 │   ├── EXECUTIVE_REPORT.md                   # Executive report (Bangla)
 │   └── DATA_QUALITY_NOTES.md                 # Data cleaning rules & cross-grain reconciliation
-└── images/                                   # 6 high-DPI (300 DPI) dark-mode PNG charts
+└── images/                                   # 7 high-DPI (300 DPI) dark-mode PNG charts
 ```
 
 ---
@@ -122,7 +127,7 @@ olist-ecommerce-analytics/
    ```
 4. **Explore deliverables:**
    - **Notebook:** [`notebooks/01_eda_and_modeling.ipynb`](notebooks/01_eda_and_modeling.ipynb)
-   - **SQL Suite:** [`sql/`](sql/) (`01_star_schema_views.sql` – `04_rfm_and_cohort_retention.sql`)
+   - **SQL Suite:** [`sql/`](sql/) (`01_star_schema_views.sql` – `05_seller_sla_and_cohort_heatmap.sql`)
    - **Power BI:** Open [`powerbi/Olist_Executive_Dashboard.pbip`](powerbi/Olist_Executive_Dashboard.pbip) in Power BI Desktop and click **Refresh**
    - **Excel:** [`excel/Olist_Executive_Workbook.xlsx`](excel/Olist_Executive_Workbook.xlsx)
    - **Reports:** [`reports/EXECUTIVE_REPORT.md`](reports/EXECUTIVE_REPORT.md) and [`reports/DATA_QUALITY_NOTES.md`](reports/DATA_QUALITY_NOTES.md)
