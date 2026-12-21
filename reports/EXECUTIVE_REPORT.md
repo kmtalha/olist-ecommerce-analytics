@@ -1,116 +1,128 @@
-# Olist ব্রাজিলিয়ান ই-কমার্স — এক্সিকিউটিভ অ্যানালিটিক্স রিপোর্ট
+# Olist Brazilian E-Commerce — Executive Analytics Report
 
-**রিপোর্ট তারিখ:** 2026-12-20 | **ডেটা সময়কাল:** 2016-09-15 থেকে 2018-08-29 (পূর্ণ সক্রিয় ২০ মাস: জানুয়ারি 2017 থেকে আগস্ট 2018) | **কারেন্সি:** ব্রাজিলিয়ান রিয়াল (BRL / R\$) | **স্কোপ:** ডেলিভার্ড অর্ডার (ডেলিভার্ড অর্ডার স্কোপ)
+**Report Date:** 2026-12-21 | **Dataset Window:** 2016-09-15 to 2018-08-29 (20 complete active months from January 2017 to August 2018) | **Currency:** Brazilian Real (BRL / R\$) | **Scope:** Delivered Orders (Bangla edition available in [EXECUTIVE_REPORT_BN.md](EXECUTIVE_REPORT_BN.md))
 
 ---
 
-## ১. এক্সিকিউটিভ সারসংক্ষেপ ও হেডলাইন KPI
+## 1. Executive Summary & Headline KPIs
 
-Olist মার্কেটপ্লেসের **96,478** টি সফলভাবে ডেলিভার্ড অর্ডার (**110,197** টি আইটেম এবং **93,358** জন ইউনিক ক্রেতা) স্টার স্কিমা রিকনসিলিয়েশন (**R\$ 0.00** অর্ডার বনাম আইটেম পার্থক্য) ও কনফাউন্ডিং কন্ট্রোলসহ বিশ্লেষণ করে দেখা গেছে যে প্ল্যাটফর্মটি ক্রেডিট কার্ড কিস্তি (EMI) নির্ভর শক্তিশালী AOV প্রবৃদ্ধি অর্জন করলেও **লজিস্টিকস বিলম্ব**, **মাল্টি-আইটেম অর্ডার ফুলফিলমেন্ট সমস্যা** এবং **দুর্বল কাস্টমার রিটেনশন** এর কারণে বড় ধরনের ব্র্যান্ড ও প্রফিট ক্ষতির মুখে রয়েছে।
+Across **96,478** delivered orders (**110,197** items and **93,358** unique buyers) reconciled across order and item grains with **R\$ 0.00** variance, Olist demonstrates strong top-line scaling powered by credit card installment financing (**80.58%** of credit card revenue). However, long-term marketplace profitability is constrained by **late-delivery satisfaction cliffs**, **multi-item fulfillment friction**, and **low customer retention** (**3.00%** overall repeat rate).
 
-| মেট্রিক (KPI) | ভেরিফায়েড মান | মূল ব্যবসায়িক তাৎপর্য |
+| Headline KPI | Verified Metric | Business Context |
 | :--- | ---: | :--- |
-| **মোট ডেলিভার্ড GMV (Net Revenue)** | **R\$ 15,419,773.75** | পণ্যের বিক্রি R\$ 13,221,498.11 (85.74%) + ফ্রেইট R\$ 2,198,275.64 (14.26%) |
-| **মোট ডেলিভার্ড অর্ডার / আইটেম** | **96,478** / **110,197** | প্রতি অর্ডারে গড় 1.14 টি আইটেম; আইটেম বনাম অর্ডার রিকনসিলিয়েশন গ্যাপ R\$ 0.00 |
-| **গড় ও মিডিয়ান অর্ডার ভ্যালু (AOV)** | **R\$ 159.83** (মিডিয়ান **R\$ 105.28**) | স্কিউনেস 9.01 থাকায় মিডিয়ানসহ যাচাই; পণ্যভিত্তিক AOV হলো R\$ 137.04 |
-| **সক্রিয় ইউনিক ক্রেতা** | **93,358** | ইউনিক কাস্টমার আইডি ভিত্তিক |
-| **গড় কাস্টমার রিভিউ স্কোর** | **4.16** (সর্বোচ্চ 5) | 59.22% ৫-স্টার, 9.76% ১-স্টার এবং 12.81% নিম্ন (১ বা ২ স্টার) রিভিউ |
-| **বিলম্বিত ডেলিভারি হার (Late Delivery)** | **8.11%** (7,820 অর্ডার) | সময়মতো/আগে 91.89%; গড় লিড টাইম 12.56 দিন (মিডিয়ান 10.22 দিন) |
-| **রিপিট বায়ার রেট (২+ ডেলিভার্ড অর্ডার)** | **3.00%** (১৮০+ দিন কোহর্টে **3.98%**) | প্রকৃত মাল্টি-ডে রিপিট রেট 2.16% (2,015 জন); রিপিট রেভিনিউ শেয়ার 5.60% |
-| **ক্রেডিট কার্ড EMI (২+ কিস্তি) রেভিনিউ শেয়ার** | **80.58%** (R\$ 9,749,120.92) | ক্রেডিট কার্ড অর্ডারের 67.93% কিস্তিতে; 1x ফুল পেমেন্টের তুলনায় AOV 1.96 গুণ বেশি |
+| **Total Delivered GMV (Net Revenue)** | **R\$ 15,419,773.75** | Product revenue R\$ 13,221,498.11 (85.74%) + Freight R\$ 2,198,275.64 (14.26%) |
+| **Delivered Orders / Items Sold** | **96,478** / **110,197** | Average 1.14 items per order; cross-grain reconciliation gap R\$ 0.00 |
+| **Order Value (Mean / Median AOV)** | **R\$ 159.83** / **R\$ 105.28** | Right-skewed (skewness 9.01); item-only AOV is R\$ 137.04 |
+| **Active Unique Buyers** | **93,358** | Tracked at unique customer level |
+| **Average Customer Review Score** | **4.16** (out of 5) | 59.22% five-star, 9.76% one-star, and 12.81% low (1 or 2 star) reviews |
+| **Late Delivery Rate** | **8.11%** (7,820 orders) | 91.89% on-time or early; mean lead time 12.56 days (median 10.22 days) |
+| **Repeat Buyer Rate (2+ Orders)** | **3.00%** (3.98% in 180 day cohort) | True multi-day repeat rate 2.16% (2,015 buyers); repeat revenue share 5.60% |
+| **Credit Card EMI Revenue Share** | **80.58%** (R\$ 9,749,120.92) | 67.93% of credit card orders use installments; 1.96x mean AOV lift vs. full payment |
 
-### মাসিক প্রবৃদ্ধি ও অপারেশনাল শক
-পূর্ণ সক্রিয় ২০টি মাসে (জানুয়ারি 2017 থেকে আগস্ট 2018) মোট ডেলিভার্ড অর্ডারের **99.72%** (**96,211** টি অর্ডার) সম্পন্ন হয়েছে। অর্ডার ভলিউম জানুয়ারি 2017-এর **750** টি থেকে বেড়ে নভেম্বর 2017 (ব্ল্যাক ফ্রাইডে) মাসে সর্বোচ্চ **7,289** টি অর্ডার ও **R\$ 1,153,364.20** GMV-তে পৌঁছায় এবং আগস্ট 2018-এ **6,351** টি অর্ডারে স্থিতিশীল থাকে। তবে নভেম্বর 2017 (**14.31%** বিলম্ব), ফেব্রুয়ারি 2018 (**15.99%**) এবং মার্চ 2018 (**21.36%** বিলম্ব, গড় রিভিউ কমে **3.81**) সময়ে বড় ধরনের লজিস্টিকস শক দেখা দেয়।
+### Monthly Revenue Trajectory & Logistics Shocks
+The **20** complete operating months from January 2017 through August 2018 represent **99.72%** (**96,211**) of delivered orders, while **3** partial edge months in late 2016 contain only **267** orders. Volume grew from **750** orders in January 2017 to a Black Friday peak of **7,289** orders (**R\$ 1,153,364.20** GMV) in November 2017 and stabilized at **6,351** orders in August 2018. Operational bottlenecks triggered severe late-delivery spikes in November 2017 (**14.31%** late), February 2018 (**15.99%** late), and March 2018 (**21.36%** late, dragging monthly average reviews down to **3.81**).
 
 ![Monthly Delivered GMV vs Late Delivery Rate](../images/01_monthly_revenue_and_late_rate.png)
 
 ---
 
-## ২. মূল অনুসন্ধান, কনফাউন্ডিং কন্ট্রোল ও রুট-কজ বিশ্লেষণ
+## 2. Key Findings & Root-Cause Analysis
 
-### ক. ডেলিভারি বিলম্ব ও মাল্টি-আইটেম অর্ডার — রিভিউ পতনের দুটি প্রধান রুট-কজ
-ডেলিভারি তারিখ ও রিভিউ স্কোর উভয়ই আছে এমন **95,824** টি অর্ডারে প্যারামেট্রিক ও নন-প্যারামেট্রিক উভয় পরীক্ষাতেই প্রমাণিত হয় যে বিলম্বিত ডেলিভারি কাস্টমার সন্তুষ্টি ভয়াবহভাবে কমিয়ে দেয়:
+### A. Delivery Delay Cliff & Post-Delivery Diagnostic Risk Modeling
+Across **95,824** delivered orders with both delivery timestamps and reviews, late delivery causes a dramatic satisfaction collapse verified by both parametric and non-parametric tests:
 
-- **সময়মতো বা আগে ডেলিভারি (88,169 অর্ডার / 92.01%):** গড় রিভিউ স্কোর **4.29**, ৫-স্টার **62.43%**, এবং ১-স্টার মাত্র **6.59%**।
-- **বিলম্বিত ডেলিভারি (7,655 অর্ডার / 7.99%):** গড় রিভিউ **1.73** পয়েন্ট কমে (95% CI: **1.693** থেকে **1.768**) **2.56**-এ নেমে যায়, ৫-স্টার কমে **22.21%** হয়, এবং ১-স্টার লাফিয়ে **46.24%**-এ পৌঁছায় — অর্থাৎ বিলম্বিত অর্ডারে ১-স্টার ঝুঁকি **7.02** গুণ বেশি!
-- **বিলম্বের তীব্রতা বনাম রিভিউ পতন (Cliff Effect):**
-  - ১০ দিনের বেশি আগে (**56,927** অর্ডার): গড় রিভিউ **4.32**, ১-স্টার **6.47%**।
-  - সামান্য বিলম্ব (১ থেকে ৩ দিন, **2,634** অর্ডার): গড় রিভিউ **3.76**, ১-স্টার **13.86%**।
-  - মাঝারি বিলম্ব (৪ থেকে ৭ দিন, **1,773** অর্ডার): গড় রিভিউ **2.32**, ১-স্টার **53.02%**।
-  - তীব্র বিলম্ব (৮ থেকে ১৪ দিন, **1,744** অর্ডার): গড় রিভিউ **1.74**, ১-স্টার **68.18%**।
-  - চরম বিলম্ব (১৫ দিন বা বেশি, **1,504** অর্ডার): গড় রিভিউ **1.71**, ১-স্টার **69.55%**।
-- **কনফাউন্ডিং কন্ট্রোল ও আউট-অফ-টাইম প্রেডিক্টিভ মডেলিং:** Welch's t-test (**89.4619**, `p < 0.0001`, Cohen's d = **1.21**), Mann-Whitney U (`p < 0.0001`), Chi-square (**12,572.02**) এবং Spearman কোরিলেশন (লিড টাইম **-0.2346**, বিলম্ব **-0.1759**) শতভাগ তাৎপর্যপূর্ণ। সব নিউমেরিক ফিচারের সর্বোচ্চ VIF **1.67** (কোনো ক্ষতিকর মাল্টিকোলিনিয়ারিটি নেই)। সঠিক টেম্পোরাল স্প্লিটে (ট্রেইন 2018-05-01-এর আগে **70,582** অর্ডার, টেস্ট 2018-05-01 থেকে **25,242** অর্ডার, টেস্ট লো-রিভিউ বেস রেট **10.0%**) মেশিন লার্নিং মডেল আউট-অফ-টাইম **0.6898** ROC-AUC, **0.3104** PR-AUC (বেসলাইনের **3.1** গুণ) ও **90.65%** অ্যাকুরেসি অর্জন করেছে (রিগ্রেশন MAE **0.8552**, RMSE **1.1118**, R-squared **0.116**)। Permutation Importance-এ সবচেয়ে বড় নন-লিনিয়ার রিস্ক ড্রাইভার হিসেবে উঠে এসেছে **মাল্টি-আইটেম অর্ডার সংখ্যা** (AUC drop **0.0729**), যার পর রয়েছে **ডেলিভারি বিলম্ব** (**0.0321**) এবং **ডেলিভারি লিড টাইম** (**0.0304**)। HC3 মাল্টিভ্যারিয়েট OLS মডেলেও প্রতিটি অতিরিক্ত আইটেমে রিভিউ **-0.3429** এবং বিলম্বে **-1.2994** পয়েন্ট কমে।
+- **On-Time or Early Orders (88,169 orders / 92.01%):** Average review **4.29**, five-star rate **62.43%**, and one-star rate **6.59%**.
+- **Delayed Orders (7,655 orders / 7.99%):** Average review plunges by **1.73** points (95% CI: **1.693** to **1.768**) to **2.56**, five-star rate drops to **22.21%**, and one-star complaints surge to **46.24%** — a **7.02x** relative risk multiplier (Welch's t = **89.4619**, Cohen's d = **1.21**, Mann-Whitney U and Chi-Square = **12,572.02**, all `p < 0.0001`).
+- **Severity Cliff Across Delay Buckets:**
+  - Very early (over 10 days early, **56,927** orders): **4.32** average review, **6.47%** one-star.
+  - Slightly late (1 to 3 days late, **2,634** orders): **3.76** average review, **13.86%** one-star.
+  - Moderately late (4 to 7 days late, **1,773** orders): **2.32** average review, **53.02%** one-star.
+  - Severely late (8 to 14 days late, **1,744** orders): **1.74** average review, **68.18%** one-star.
+  - Extreme delay (15 or more days late, **1,504** orders): **1.71** average review, **69.55%** one-star.
+- **Post-Delivery Diagnostic / Root-Cause Risk Model (Not a Checkout-Time Predictor):** Because delivery delay and total delivery lead time are observed only after fulfillment, this model serves as a **post-delivery diagnostic and proactive customer-support triage tool** rather than a checkout-time predictor. Evaluated on a strict out-of-time temporal split (**70,582** pre-May training orders, **13,700** validation orders for Precision-Recall threshold tuning, and **25,242** strictly held-out test orders from 2018-05-01 onward with a **10.0%** low-review base rate; maximum VIF **1.67**):
+  - **Logistic Regression Baseline:** ROC-AUC **0.6693**, PR-AUC **0.2444** (**2.44x** baseline lift), tuned F1 **0.2577** (Recall **18.65%**, Precision **41.64%**), Top **20%** risk decile capture **43.68%** (**2.18x** lift).
+  - **Gradient Boosting Classifier (`HistGradientBoosting`):** Outperforms the linear baseline with ROC-AUC **0.6898** and PR-AUC **0.3104** (**3.10x** lift over the **10.0%** base rate). Tuning the probability threshold on the validation PR curve to **0.2298** (versus default **0.5**) nearly doubles Recall from **16.40%** to **32.44%** and raises F1 from **0.2596** to **0.3531** (Precision **38.74%**, Accuracy **88.11%**). Operationally, flagging the **top 20%** highest-risk deliveries captures **48.00%** of all low reviews (**2.40x** lift over random outreach). The companion regression model achieves MAE **0.8552**, RMSE **1.1118**, and R-squared **0.116**.
+  - **Hidden Non-Linear Root Cause (`item_qty`):** Out-of-time permutation importance surfaces **multi-item order count** (ROC-AUC drop **0.0729**) as the single strongest non-linear risk driver, ahead of delivery delay (**0.0321**) and delivery lead time (**0.0304**). In HC3 robust multivariate OLS, each additional item lowers ratings by **-0.3429** stars alongside **-1.2994** stars for late delivery.
 
 ![Delivery Delay vs Customer Review Score](../images/02_delivery_delay_vs_review_score.png)
 
-### খ. টপ ও ওয়ার্স্ট প্রোডাক্ট ক্যাটাগরি (অন-টাইম বনাম বিলম্ব কনফাউন্ডিংসহ)
-মোট **74** টি ক্যাটাগরির মধ্যে শীর্ষ ১০টি ক্যাটাগরি মোট GMV-এর **62.38%** দখল করে আছে (মাল্টি-ক্যাটাগরি অর্ডার মাত্র **0.81%** বা **780** টি, এবং সব ক্যাটাগরি হিসাব exact আইটেম লেভেল থেকে করা হয়েছে):
+### B. Category Portfolio & On-Time Quality Confounding
+Across **74** product categories (aggregated at exact item grain to avoid distortion from the **780** multi-category orders, **0.81%**), the top 10 categories generate **62.38%** of total GMV, yet major revenue drivers exhibit acute satisfaction deficits:
 
-- **GMV অনুযায়ী শীর্ষ ৫ ক্যাটাগরি:**
-  1. **Health & Beauty:** **R\$ 1,412,089.53** (9.16% শেয়ার, **8,647** অর্ডার, গড় রিভিউ **4.19**, অন-টাইম রিভিউ **4.34**, বিলম্ব **9.05%**)
-  2. **Watches & Gifts:** **R\$ 1,264,333.12** (8.20% শেয়ার, **5,495** অর্ডার, গড় রিভিউ **4.07**)
-  3. **Bed, Bath & Table:** **R\$ 1,225,209.26** (7.95% শেয়ার, **9,272** অর্ডার, গড় রিভিউ **3.92**, অন-টাইম **4.05**, গড় **1.46** আইটেম/অর্ডার)
-  4. **Sports & Leisure:** **R\$ 1,118,256.91** (7.25% শেয়ার, **7,530** অর্ডার, গড় রিভিউ **4.17**)
-  5. **Computers & Accessories:** **R\$ 1,032,723.77** (6.70% শেয়ার, **6,530** অর্ডার, গড় রিভিউ **3.99**)
-- **নিম্ন রিভিউ ক্যাটাগরির প্রকৃত রুট-কজ (ন্যূনতম 100 অর্ডারযুক্ত 52টি ক্যাটাগরির মধ্যে):**
-  - **Office Furniture:** সর্বনিম্ন গড় রিভিউ **3.52** (**1,254** অর্ডার, লিড টাইম **20.84** দিন, ফ্রেইট **20.00%**, GMV **R\$ 335,211.36**)। গুরুত্বপূর্ণভাবে, **সময়মতো ডেলিভারি হলেও** এর গড় রিভিউ মাত্র **3.62** (এবং গড় আইটেম/অর্ডার **2.01**) — যেখানে **Books General Interest** সময়মতো ডেলিভারি হলে গড় রিভিউ **4.60** (মোট গড় **4.51**)। অর্থাৎ ফার্নিচার (**Furniture Decor** গড় **3.95**, অন-টাইম **4.08**, গড় **1.77** আইটেম/অর্ডার) ও **Bed, Bath & Table**-এ শুধু লজিস্টিকস নয়, মাল্টি-আইটেম পার্সিয়াল শিপমেন্ট ও প্যাকেজিং কোয়ালিটিও বড় সমস্যা।
-  - অন্যান্য দুর্বল ক্যাটাগরি: **Fixed Telephony (3.76)**, **Fashion Male Clothing (3.76)**, **Audio (3.84**, সর্বোচ্চ বিলম্ব **12.71%**), **Home Comfort (3.85**, বিলম্ব **10.26%**)।
-- **সেরা রিভিউযুক্ত ক্যাটাগরি (ন্যূনতম 100 অর্ডার):** **Books General Interest (4.51)**, **Books Technical (4.39)**, **Food & Drink (4.36)**, এবং **Luggage Accessories (4.35**, বিলম্ব **5.39%**)।
+- **Top 5 Categories by Delivered GMV:**
+  1. **Health & Beauty:** **R\$ 1,412,089.53** (**9.16%** share, **8,647** orders, **4.19** rating, **4.34** on-time rating, **9.05%** late).
+  2. **Watches & Gifts:** **R\$ 1,264,333.12** (**8.20%** share, **5,495** orders, **4.07** rating).
+  3. **Bed, Bath & Table:** **R\$ 1,225,209.26** (**7.95%** share, **9,272** orders, **3.92** rating, **4.05** on-time rating, **1.46** average items per order).
+  4. **Sports & Leisure:** **R\$ 1,118,256.91** (**7.25%** share, **7,530** orders, **4.17** rating).
+  5. **Computers & Accessories:** **R\$ 1,032,723.77** (**6.70%** share, **6,530** orders, **3.99** rating).
+- **Lowest-Rated Meaningful Categories (52 categories with at least 100 orders):**
+  - **Office Furniture** ranks worst at **3.52** (**1,254** orders, **20.84** day average lead time, **20.00%** freight ratio, **R\$ 335,211.36** GMV). Crucially, even **on-time** office furniture orders average just **3.62** (averaging **2.01** items per order), compared to **4.60** for on-time **Books General Interest** (**4.51** overall). Together with **Furniture Decor** (**3.95**, **4.08** on-time, **1.77** items per order), **Audio** (**3.84**, highest late rate **12.71%**), **Home Comfort** (**3.85**, **10.26%** late), **Fixed Telephony** (**3.76**), and **Fashion Male Clothing** (**3.76**), this confirms product/packaging quality and partial-shipment defects alongside logistics delays.
+- **Highest-Rated Categories (at least 100 orders):** **Books General Interest (4.51)**, **Books Technical (4.39)**, **Food & Drink (4.36)**, and **Luggage Accessories (4.35**, **5.39%** late).
 
 ![Top and Worst Product Categories](../images/03_top_and_worst_categories.png)
 
-### গ. কাস্টমার রিপিট রেট, LTV ও রাইট-সেন্সরিং (Matured Cohort) যাচাই
-অনুমোদিত সংজ্ঞা অনুযায়ী ডেলিভার্ড অর্ডারে **93,358** জন ইউনিক ক্রেতার মধ্যে **2,801** জন (**3.00%**) ২ বা ততোধিক অর্ডার করেছেন; **90,557** জন (**97.00%**) একবারই কিনেছেন (**2,573** জন ২ বার, **181** জন ৩ বার, **47** জন ৪ বা ততোধিক বার; সর্বোচ্চ **15** অর্ডার)।
+### C. Customer Repeat Retention, Right-Censoring Cohorts & RFM Segmentation
+Of **93,358** unique delivered buyers, **90,557** (**97.00%**) purchased only once and **2,801** (**3.00%**) placed two or more delivered orders (**2,573** placed two orders, **181** placed three, **47** placed four or more; maximum **15** orders).
 
-- **একই দিনে স্প্লিট অর্ডার বনাম প্রকৃত রিপিট:** রিপিট বায়ারদের **30.45%** (**853** জন) ২৪ ঘণ্টার মধ্যে দ্বিতীয় অর্ডার করেছেন; প্রকৃত মাল্টি-ডে রিপিট রেট **2.16%** (**2,015** জন)। প্রথম ও দ্বিতীয় অর্ডারের মিডিয়ান ব্যবধান **28.98** দিন (গড় **81.21** দিন)।
-- **Right-Censoring কোহর্ট যাচাই:** শেষের দিকের নতুন ক্রেতারা ২য় অর্ডার করার যথেষ্ট সময় না পাওয়ায়, ন্যূনতম **90** দিন সময় পাওয়া কোহর্টে (2018-05-31 পর্যন্ত **75,385** ক্রেতা) রিপিট রেট **3.46%** (অন-টাইম **3.52%** বনাম বিলম্বিত **2.80%**, `p = 0.0023`; মাল্টি-ডে **2.57%** বনাম **1.80%**, `p = 0.0002`) এবং ন্যূনতম **180** দিন কোহর্টে (2018-02-28 পর্যন্ত **55,523** ক্রেতা) রিপিট রেট **3.98%** (অন-টাইম **4.04%** বনাম বিলম্বিত **3.19%**, `p = 0.0068`; মাল্টি-ডে **2.92%** বনাম **2.11%**, `p = 0.0028`)। এতে শতভাগ প্রমাণিত যে প্রথম অর্ডারে বিলম্ব রিটেনশন কমায় (সমগ্র ডেটায় **3.04%** বনাম **2.52%**, Chi-square = **6.2654**, `p = 0.0123`)।
-- **LTV লিভারেজ ও শীর্ষ ক্যাটাগরি:** রিপিট বায়ারদের গড় LTV **R\$ 308.53** বনাম ওয়ান-টাইম ক্রেতাদের **R\$ 160.73** (**1.92** গুণ), যা মোট রেভিনিউয়ের **5.60%** (**R\$ 864,187.46**) তৈরি করে। ন্যূনতম **500** প্রথম-অর্ডার ক্রেতাযুক্ত শীর্ষ রিপিট ক্যাটাগরি: **Home Appliances (8.74%)**, **Fashion Bags & Accessories (5.67%)**, **Furniture Decor (4.61%)**, ও **Bed, Bath & Table (4.42%)**।
+- **Same-Day Split Orders vs. True Retention:** Among repeat buyers, **30.45%** (**853** buyers) placed their second order within one day; true multi-day repeat retention is only **2.16%** (**2,015** buyers), with a median repurchase gap of **28.98** days (mean **81.21** days).
+- **Matured Cohort Right-Censoring Verification:** Controlling for right-censoring confirms both higher baseline retention for matured cohorts and a statistically significant retention penalty from a late first delivery:
+  - Minimum **90** day observation window (**75,385** buyers acquired through 2018-05-31): **3.46%** overall repeat rate; **3.52%** after an on-time first order vs. **2.80%** after a late first order (`p = 0.0023`; multi-day **2.57%** vs. **1.80%**, `p = 0.0002`).
+  - Minimum **180** day observation window (**55,523** buyers acquired through 2018-02-28): **3.98%** overall repeat rate; **4.04%** on-time vs. **3.19%** late (`p = 0.0068`; multi-day **2.92%** vs. **2.11%**, `p = 0.0028`). Across all buyers, conversion is **3.04%** vs. **2.52%** (Chi-Square = **6.2654**, `p = 0.0123`).
+- **LTV Leverage & Top Repeat Categories:** Repeat buyers deliver **1.92x** LTV (**R\$ 308.53** vs. **R\$ 160.73**), contributing **5.60%** of total GMV (**R\$ 864,187.46**). Among categories with at least **500** first-order buyers, **Home Appliances (8.74%)**, **Fashion Bags & Accessories (5.67%)**, **Furniture Decor (4.61%)**, and **Bed, Bath & Table (4.42%)** lead repeat conversion.
+- **RFM Customer Segmentation (Snapshot 2018-08-30):**
+  - **At-Risk High-Value (20,690 buyers / 22.16%):** Hold **40.04%** of total GMV (**R\$ 6,173,445.30**, average LTV **R\$ 298.38**, average recency **336.26** days) while recording the lowest satisfaction (**4.04**) of any segment — the single highest-ROI win-back audience.
+  - **Recent High-Value (14,414 / 15.44%):** **28.24%** of GMV (**R\$ 4,354,374.15**, average LTV **R\$ 302.09**, average recency **91.90** days).
+  - **Hibernating / One-Time (33,727 / 36.13%):** **15.85%** of GMV (**R\$ 2,443,920.70**, average LTV **R\$ 72.46**).
+  - **Recent Standard (21,726 / 23.27%):** **10.27%** of GMV (**R\$ 1,583,846.14**, average review **4.25**).
+  - **Loyal Repeaters (1,816 / 1.95%):** **3.22%** of GMV (**R\$ 497,216.31**, average frequency **2.08**).
+  - **Champions (985 / 1.06%):** **2.38%** of GMV (**R\$ 366,971.15**), highest LTV (**R\$ 372.56**), highest frequency (**2.18**), and highest satisfaction (**4.28**).
 
 ![Repeat Buyer LTV and Category Retention](../images/04_repeat_buyer_and_retention.png)
 
-### ঘ. ক্রেডিট কার্ড EMI (কিস্তি) ও পেমেন্ট মিক্সের প্রভাব (নন-প্যারামেট্রিক ও OLS কনফাউন্ডিংসহ)
-ডেলিভার্ড পেমেন্ট ট্রানজ্যাকশনের (**R\$ 15,422,461.77**) **78.46%** এসেছে **Credit Card** (**R\$ 12,101,094.88**, **74.03%** ট্রানজ্যাকশন, গড় কিস্তি **3.50**) থেকে, এরপর **Boleto** (**17.96%**, **R\$ 2,769,932.58**), **Voucher** (**2.22%**, **R\$ 343,013.19**) ও **Debit Card** (**1.35%**, **R\$ 208,421.12**)।
+![RFM Customer Segmentation](../images/07_rfm_customer_segments.png)
 
-- **EMI বড় টিকিট বিক্রির মূল ইঞ্জিন:** ক্রেডিট কার্ডের **72,825** টি অর্ডারের (**R\$ 12,099,335.87**, স্কিউনেস **8.95**) মধ্যে **67.93%** অর্ডার (**49,467** টি) ২ বা ততোধিক কিস্তিতে নেওয়া, যা ক্রেডিট কার্ড রেভিনিউয়ের **80.58%** (**R\$ 9,749,120.92**) তৈরি করেছে।
-- **প্যারামেট্রিক ও নন-প্যারামেট্রিক উভয়ভাবে প্রমাণিত AOV লিফট:** ১ কিস্তিতে (ফুল পেমেন্ট, **23,358** অর্ডার) গড় AOV **R\$ 100.62** (মিডিয়ান **R\$ 71.53**), আর EMI (২+ কিস্তি) অর্ডারে গড় AOV **R\$ 197.08** (মিডিয়ান **R\$ 134.28** — মিডিয়ানেও **1.88** গুণ বেশি!)। গড় AOV লিফট **R\$ 96.47** (95% CI: **R\$ 93.59** থেকে **R\$ 99.34**; **1.96** গুণ বা **95.87%** বেশি; Welch's t = **65.7344**, Mann-Whitney U `p < 0.0001`, One-Way ANOVA F = **2,645.48**, Kruskal-Wallis H = **15,736.82**, Spearman **0.46**)।
-- **কিস্তি টিয়ার ও কনফাউন্ডিং বিশ্লেষণ:** ৭ থেকে ১০ কিস্তি মাত্র **15.68%** অর্ডার হয়েও সর্বোচ্চ **31.47%** রেভিনিউ (**R\$ 3,807,328.28**, AOV **R\$ 333.33**, ১০ বা ততোধিক কিস্তিতে AOV **R\$ 410.62**) আনে। কাঁচা তুলনায় EMI-এর গড় রিভিউ **4.12** বনাম 1x-এর **4.22** (**-0.0969** পার্থক্য) দেখালেও, HC3 মাল্টিভ্যারিয়েট OLS মডেলে ডেলিভারি বিলম্ব, লিড টাইম, অর্ডার ভ্যালু ও আইটেম সংখ্যা কন্ট্রোল করার পর EMI-এর নিজস্ব ইফেক্ট কমে মাত্র **-0.0317** (`p = 0.0011`, R-squared **0.1807**) হয়ে যায় — অর্থাৎ উচ্চ-কিস্তি অর্ডারে রিভিউ কমার আসল কারণ কিস্তি নয়, বরং ওই বড় অর্ডারগুলোতে তুলনামূলক বেশি বিলম্ব (**8.69%** থেকে **9.73%**) ও মাল্টি-আইটেম জটিলতা!
+### D. Credit Card Installments (EMI) Impact & Confounding Control
+Delivered payment transactions (**R\$ 15,422,461.77**) are led by **Credit Card** (**78.46%** value share, **R\$ 12,101,094.88**, **74.03%** of transactions, average **3.50** installments), followed by **Boleto** (**17.96%**, **R\$ 2,769,932.58**), **Voucher** (**2.22%**, **R\$ 343,013.19**), and **Debit Card** (**1.35%**, **R\$ 208,421.12**).
+
+- **Verified AOV Lift Under Heavy Skewness:** Within **72,825** credit card orders (**R\$ 12,099,335.87**, skewness **8.95**), installments (**49,467** orders, **67.93%**) drive **80.58%** of credit card revenue (**R\$ 9,749,120.92**). Mean AOV rises from **R\$ 100.62** (median **R\$ 71.53**) on single payments to **R\$ 197.08** (median **R\$ 134.28**) on installments — a **1.96x** mean lift (**R\$ 96.47**, 95% CI **R\$ 93.59** to **R\$ 99.34**, **95.87%** increase) and **1.88x** median lift (Welch's t = **65.7344**, ANOVA F = **2,645.48**, Kruskal-Wallis H = **15,736.82**, Spearman **0.46**, all `p < 0.0001`). The 7 to 10 installment tier alone accounts for **15.68%** of card orders yet **31.47%** of card revenue (**R\$ 3,807,328.28**, AOV **R\$ 333.33**; 10 or more installments reach **R\$ 410.62** AOV).
+- **Confounding Control (HC3 Robust OLS):** Raw comparisons show slightly lower ratings on EMI orders (**4.12** vs. **4.22**, raw gap **-0.0969**). Controlling for late delivery, lead time, order value, and item quantity via HC3 robust OLS (R-squared **0.1807**) shrinks the independent EMI coefficient by over two-thirds to **-0.0317** (`p = 0.0011`), demonstrating that higher late-delivery rates (**8.69%** to **9.73%** in upper tiers) and multi-item complexity — not installment financing — drive dissatisfaction.
 
 ![Credit Card EMI Impact on AOV and Revenue](../images/05_emi_installments_impact.png)
 
-### ঙ. আঞ্চলিক লজিস্টিকস বৈষম্য ও নন-ডেলিভার্ড অপারেশনাল লস
-- **আঞ্চলিক ব্যবধান:** **Southeast** অঞ্চল মোট GMV-এর **64.60%** (**R\$ 9,961,654.32**, লিড টাইম **10.75** দিন, বিলম্ব **7.45%**, রিভিউ **4.18**; **SP** একাই **37.42%** GMV, লিড টাইম **8.76** দিন, বিলম্ব **5.89%**, রিভিউ **4.25**)। বিপরীতে, **RJ** (**13.33%** GMV)-এ বিলম্ব **13.47%** ও রিভিউ **3.97**, **Northeast** (**11.82%** GMV, AOV **R\$ 201.52**)-এ লিড টাইম **20.01** দিন, বিলম্ব **14.33%** ও রিভিউ **3.97**, এবং **North**-এ লিড টাইম সর্বোচ্চ **22.59** দিন ও ফ্রেইট **28.34%**।
-- **নন-ডেলিভার্ড অপারেশনাল লস:** **99,441** র’ অর্ডার থেকে বাদ পড়া **2,963** টি (**2.98%**) নন-ডেলিভার্ড অর্ডারের মোট পেমেন্ট ভ্যালু **R\$ 586,410.35** — যার মধ্যে `canceled` (**625** টি = **R\$ 143,255.60**) ও `unavailable` (**609** টি = **R\$ 126,479.51**) মিলিয়ে সরাসরি লস **1,234** অর্ডার (**1.24%**) ও **R\$ 269,735.11**, আর ইন-ফ্লাইট **1,729** অর্ডারের মূল্য **R\$ 316,675.24**।
+### E. Regional Logistics Disparity & Non-Delivered Operational Losses
+- **Geographic Divide:** **Southeast** accounts for **64.60%** of GMV (**R\$ 9,961,654.32**, **10.75** day lead time, **7.45%** late, **4.18** rating; **SP** alone generates **37.42%** GMV at **8.76** days, **5.89%** late, and **4.25** rating). Conversely, **RJ** (**13.33%** GMV) suffers **13.47%** late delivery (**3.97** rating), **Northeast** (**11.82%** GMV, **R\$ 201.52** AOV) waits **20.01** days with **14.33%** late delivery (**3.97** rating), and **North** endures **22.59** days lead time and **28.34%** freight share (**4.03** rating).
+- **Non-Delivered Operational Loss Tracker:** Excluding **2,963** non-delivered orders (**2.98%** of **99,441** raw orders) isolates **R\$ 586,410.35** in non-delivered payment value: **1,234** directly lost orders (**1.24%**, **R\$ 269,735.11** across **625** canceled orders = **R\$ 143,255.60** and **609** unavailable orders = **R\$ 126,479.51**) plus **1,729** in-flight orders (**R\$ 316,675.24** across shipped **1,107**, invoiced **314**, processing **301**, created **5**, approved **2**).
 
 ![Regional Logistics Friction and Customer Satisfaction](../images/06_regional_logistics_and_review.png)
 
 ---
 
-## ৩. ডেটা সীমাবদ্ধতা, রিকনসিলিয়েশন ও কোয়ালিটি নোট
+## 3. Data Limitations & Quality Notes
 
-- **স্টার স্কিমা রিকনসিলিয়েশন:** অর্ডার লেভেল ও আইটেম লেভেল GMV হুবহু সমান (**R\$ 15,419,773.75**, পার্থক্য **R\$ 0.00**); পেমেন্ট টেবিলের সাথে Olist র’ ডেটার ভাউচার/রাউন্ডিং গ্যাপ মাত্র **0.0174%** (**R\$ 2,688.02**)।
-- **COGS ও এক্সক্লুশন নোট:** Olist-এ COGS না থাকায় ডেলিভার্ড GMV (`item_revenue + freight_value`) ও ফ্রেইট শেয়ার (**14.26%**) আলাদা রিপোর্ট করা হয়েছে। অ্যানালাইসিস স্কোপ অনুযায়ী **2,963** টি (**2.98%**) নন-ডেলিভার্ড অর্ডার মূল KPI থেকে বাদ রেখে আলাদা ট্র্যাক করা হয়েছে।
-- **মিসিং, ডুপ্লিকেট ও PII সুরক্ষা:** **547** টি ডুপ্লিকেট রিভিউ ডি-ডুপ্লিকেট, ডেলিভারি তারিখবিহীন **8** টি ও রিভিউবিহীন **646** টি অর্ডার যথাযথভাবে হ্যান্ডেল, **610** টি ক্যাটাগরিবিহীন প্রোডাক্ট `uncategorized` এবং **1** টি পেমেন্টবিহীন অর্ডার ইম্পিউট করা হয়েছে; প্রান্তিক ৩ মাসে মাত্র **267** টি অর্ডার রয়েছে। সব আইডি/জিপ salted SHA-256 মাস্কড এবং রিভিউ কমেন্ট থেকে **11** টি ফোন-সদৃশ প্যাটার্ন রিড্যাক্ট করা হয়েছে।
-
----
-
-## ৪. ডেটা-ভিত্তিক কার্যকর ব্যবসায়িক সুপারিশ
-
-1. **লজিস্টিকস SLA রিকভারি ও রিও/নর্থ-ইস্ট ক্যারিয়ার পুনর্গঠন (মালিক: Operations & Logistics Head)**
-   - **পদক্ষেপ:** ৪ দিন বা তার বেশি বিলম্বে ১-স্টার রিভিউ **53.02%** ছাড়িয়ে যাওয়ায় **RJ** (**13.47%** বিলম্ব) ও **Northeast** (**14.33%** বিলম্ব, **20.01** দিন লিড টাইম) করিডোরে বিকল্প ক্যারিয়ার ও রিয়ালিস্টিক ETA ক্যালিব্রেশন চালু করুন।
-   - **প্রত্যাশিত প্রভাব:** বিলম্বিত অর্ডারে **7.02** গুণ ১-স্টার ঝুঁকি কমবে, সামগ্রিক রিভিউ **4.16** থেকে সময়মতো বেঞ্চমার্ক **4.29**-এর দিকে উঠবে এবং ১৮০+ দিন কোহর্টে প্রথম অর্ডার বিলম্বে হারানো রিপিট কনভার্সন (**3.19%** বনাম **4.04%**) পুনরুদ্ধার হবে।
-
-2. **মাল্টি-আইটেম অর্ডার কনসোলিডেশন ও ফার্নিচার/বেড-বাথ সেলার অডিট (মালিক: Marketplace Fulfillment & Category Head)**
-   - **পদক্ষেপ:** যেহেতু Permutation Importance ও HC3 OLS প্রমাণ করেছে যে **মাল্টি-আইটেম অর্ডার** (AUC drop **0.0729**, প্রতি অতিরিক্ত আইটেমে **-0.3429** রিভিউ ড্রপ) সবচেয়ে বড় নন-লিনিয়ার রিস্ক ড্রাইভার এবং **Office Furniture** সময়মতো ডেলিভারি হলেও মাত্র **3.62** রিভিউ পায় (গড়ে **2.01** আইটেম/অর্ডার), তাই মাল্টি-আইটেম অর্ডারে ইউনিফাইড প্যাকেজিং/ট্র্যাকিং চালু করুন এবং **Bed, Bath & Table** (**3.92**), **Furniture Decor** (**3.95**) ও **Office Furniture** (**3.52**)-এর দুর্বল সেলার অডিট ও ইনভেন্টরি সিঙ্ক করে `canceled`/`unavailable` লস (**R\$ 269,735.11**) কমান।
-   - **প্রত্যাশিত প্রভাব:** বড় ভলিউম ক্যাটাগরির প্রোডাক্ট/প্যাকেজিং অভিযোগ ও ক্যান্সেলেশন উল্লেখযোগ্যভাবে কমবে।
-
-3. **প্রথম অর্ডার-পরবর্তী রিটেনশন ইঞ্জিন (মালিক: CRM & Growth Marketing)**
-   - **পদক্ষেপ:** ১৮০+ দিন কোহর্টেও রিপিট রেট মাত্র **3.98%** (মাল্টি-ডে মাত্র **2.16%**) এবং মিডিয়ান পুনঃক্রয় ব্যবধান **28.98** দিন হওয়ায় প্রথম সময়মতো ডেলিভার্ড অর্ডারের পর অটোমেটেড রি-এনগেজমেন্ট অফার চালু করুন — প্রথমে **Home Appliances (8.74%)**, **Fashion Bags & Accessories (5.67%)**, **Furniture Decor (4.61%)** ও **Bed, Bath & Table (4.42%)** ক্রেতাদের টার্গেট করে।
-   - **প্রত্যাশিত প্রভাব:** প্রতিটি রিপিট ক্রেতা **1.92** গুণ LTV (**R\$ 308.53** বনাম **R\$ 160.73**) দেওয়ায় অ্যাকুইজিশন খরচ না বাড়িয়েই উচ্চ-মার্জিন রেভিনিউ বাড়বে।
-
-4. **উচ্চ-টিকিট EMI অর্ডারে প্রিমিয়াম ফুলফিলমেন্ট ও রিস্ক স্কোরিং (মালিক: Payments & Commercial Team)**
-   - **পদক্ষেপ:** ক্রেডিট কার্ড EMI (**80.58%** রেভিনিউ, মিডিয়ান **1.88** গুণ ও গড় AOV **1.96** গুণ লিফট; ৭ থেকে ১০ কিস্তি একাই **31.47%** রেভিনিউ) আরও প্রমোট করুন এবং আউট-অফ-টাইম রিস্ক ক্লাসিফায়ার (PR-AUC **0.3104**, বেসলাইনের **3.1** গুণ) ব্যবহার করে উচ্চ-মূল্যের ও মাল্টি-আইটেম কিস্তি অর্ডারে প্রোঅ্যাকটিভ ডেলিভারি অ্যালার্ট চালু করুন।
-   - **প্রত্যাশিত প্রভাব:** EMI-র উচ্চ AOV রেভিনিউ ইঞ্জিন সুরক্ষিত রেখে বড় অর্ডারের সন্তুষ্টি বাড়বে।
+- **Cross-Grain Reconciliation:** Order-level and item-level GMV match exactly (**R\$ 15,419,773.75**, difference **R\$ 0.00**); raw payment transactions differ by **0.0174%** (**R\$ 2,688.02**) due to source voucher and rounding adjustments.
+- **Absence of COGS:** Because product cost is absent from Olist data, Net Revenue represents Delivered GMV with item revenue and freight (**14.26%**) tracked separately.
+- **Cleaning & Privacy Controls:** **547** multi-review orders were deduplicated to the latest review; **8** delivered orders missing delivery timestamps and **646** missing reviews were kept for revenue totals; **610** uncategorized products and **1** order missing payment records were imputed cleanly. All customer/seller IDs and zip prefixes are salted SHA-256 hashed, and **11** phone-like patterns in review comments were redacted. Full rules are documented in [DATA_QUALITY_NOTES.md](DATA_QUALITY_NOTES.md).
 
 ---
 
-*সম্পূর্ণ পুনরুৎপাদনযোগ্য কোড, DuckDB Star Schema, read-only SQL, Excel ওয়ার্কবুক ও ৩-পেজ Power BI (`.pbip`) ড্যাশবোর্ড ও সব কোডের জন্য দেখুন: [Project README](../README.md) এবং [Data Quality Notes](DATA_QUALITY_NOTES.md)।*
+## 4. Concrete, Data-Backed Business Recommendations
+
+1. **Re-Engineer Rio & Northeast Carrier Corridors and Recalibrate ETAs (Owner: Operations & Logistics Lead)**
+   - **Action:** Replace underperforming regional carriers on **RJ** (**13.47%** late) and **Northeast** (**14.33%** late, **20.01** day lead time) lanes, enforce carrier capacity locks ahead of Black Friday peaks, and calibrate delivery estimates to prevent delays crossing the 4 day cliff (**53.02%** one-star rate).
+   - **Expected Impact:** Directly reduces the **7.02x** one-star complaint multiplier, lifts overall ratings toward the **4.29** on-time benchmark, and recovers lost repeat conversion observed in matured **180** day cohorts (**3.19%** vs. **4.04%**).
+
+2. **Launch Multi-Item Order Consolidation & Furniture/Home Seller Audits (Owner: Marketplace Quality & Fulfillment Lead)**
+   - **Action:** Introduce consolidated packaging and unified tracking for multi-item orders (the #1 non-linear risk driver at **0.0729** AUC drop and **-0.3429** stars per extra item), audit poor sellers in **Office Furniture** (**3.52** overall, **3.62** even on-time), **Bed, Bath & Table** (**3.92**), and **Furniture Decor** (**3.95**), and enforce real-time stock sync to curb **R\$ 269,735.11** in canceled/unavailable losses.
+   - **Expected Impact:** Eliminates non-logistics quality complaints across high-GMV home categories and protects fulfillment reliability.
+
+3. **Deploy Post-Delivery Support Triage Using the Tuned Risk Classifier (Owner: Customer Experience & Trust Team)**
+   - **Action:** Deploy the post-delivery diagnostic classifier at its PR-tuned threshold (**0.2298**) to trigger proactive support outreach and apology vouchers immediately upon delivery for the **top 20%** highest-risk orders (which capture **48.00%** of all low reviews, **2.40x** lift over random outreach).
+   - **Expected Impact:** Intercepts preventable one-star reviews before customers submit ratings, prioritizing multi-item and delayed orders.
+
+4. **Execute an RFM Win-Back & First-Order Retention Program (Owner: CRM & Growth Marketing Lead)**
+   - **Action:** Target the **20,690** **At-Risk High-Value** buyers holding **40.04%** of GMV (**R\$ 6,173,445.30**) with tailored quality-guaranteed win-back offers, and automate second-order incentives around the **28.98** day median repurchase window — starting with high-repeat categories (**Home Appliances 8.74%**, **Fashion Bags & Accessories 5.67%**, **Furniture Decor 4.61%**, **Bed, Bath & Table 4.42%**).
+   - **Expected Impact:** Expands high-margin LTV (**1.92x** multiplier: **R\$ 308.53** vs. **R\$ 160.73**) without inflating paid acquisition spend.
+
+5. **Protect & Expand High-Ticket Credit Card EMI Merchandising (Owner: Payments & Commercial Lead)**
+   - **Action:** Promote flexible installment options across high-ticket SKUs where credit card EMI drives **80.58%** of card revenue and a **1.96x** AOV lift (**R\$ 197.08** vs. **R\$ 100.62**; 7 to 10 installments alone generate **31.47%** of card revenue), paired with priority carrier routing to eliminate the elevated late rates (**8.69%** to **9.73%**) affecting upper installment tiers.
+   - **Expected Impact:** Sustains Olist's primary AOV growth engine while protecting customer satisfaction on high-value orders.

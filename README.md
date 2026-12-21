@@ -1,5 +1,7 @@
 # Olist Brazilian E-Commerce — Revenue, Delivery SLA & Customer Retention Analysis
 
+[![CI — Pipeline Verification & Tests](https://github.com/kmtalha/olist-ecommerce-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/kmtalha/olist-ecommerce-analytics/actions/workflows/ci.yml)
+
 An end-to-end data analytics project analyzing **99,441 orders** across 9 relational tables from the Brazilian E-Commerce Public Dataset by Olist (`2016–2018`). Using **DuckDB, SQL, Python, Excel, and Power BI (`.pbip`)**, this project investigates what drives marketplace revenue, why customer satisfaction drops, and how to improve repeat retention.
 
 ---
@@ -26,11 +28,12 @@ E-commerce marketplaces often grow top-line GMV while quietly losing long-term v
 | **Repeat Buyer Rate** | **3.00%** (`3.98%` in 180d cohort) | True multi-day repeat rate is `2.16%`; repeat buyers generate **`1.92x` LTV** (`R$ 308.53` vs `R$ 160.73`) |
 | **Top RFM Win-Back Segment** | **At-Risk High-Value (`22.16%`)** | `20,690` buyers represent **`40.04%` of GMV** (`R$ 6.17M`) with the lowest average rating (`4.04★`) |
 | **Credit Card EMI (`2+` Inst.)** | **80.58% of Card Revenue** | **`1.96x` Mean AOV lift** (`R$ 197.08` vs `R$ 100.62`), **`1.88x` Median lift** (`p < 0.0001`) |
-| **Out-of-Time Risk Model** | **ROC-AUC `0.6898` / PR-AUC `0.3104`** | Temporal split (`Test >= 2018-05-01`, `3.1x` over `10.0%` base rate); top driver: **multi-item orders (`item_qty`)** |
+| **Post-Delivery Risk Model** | **PR-AUC `0.3104` / Top-20% `48.0%`** | Out-of-time temporal split (`Test >= 2018-05-01`, `3.10x` PR lift); PR-tuned Recall **`32.44%`** (`F1 0.3531`) vs. `16.40%` default |
 
 ### Deeper Diagnostic Insights
 - **4-Day Delay Cliff:** Reviews remain strong when orders arrive early or on time (`4.15★–4.32★`), dip slightly at 1–3 days late (`3.76★`), and collapse past 4 days late (`2.32★`, `53.02%` 1-star; `1.71★` and `69.55%` 1-star at 15+ days late).
-- **Multi-Item Fulfillment Bottleneck:** Permutation importance on an out-of-time `HistGradientBoosting` classifier and an HC3 robust OLS regression (`-0.34★` per extra item) revealed that multi-item orders are the #1 non-linear driver of low reviews. Even on **on-time deliveries**, `office_furniture` (`2.01` avg items/order) averages only `3.62★`, compared to `4.60★` for on-time `books_general_interest`.
+- **Post-Delivery Diagnostic Risk Model (Not a Checkout-Time Predictor):** Because `delivery_delay_avg` and `delivery_lead_time_avg` are observed only post-delivery, the classification model is framed as a **post-delivery diagnostic and proactive customer-support triage model**. On a strict out-of-time temporal split (`Train < 2018-05-01`, `Validation 2018-03..04` for threshold tuning, `Test >= 2018-05-01` with `10.0%` low-review base rate), `HistGradientBoostingClassifier` outperforms the `LogisticRegression` baseline (`ROC-AUC 0.6898` vs `0.6693`; `PR-AUC 0.3104` vs `0.2444`). Tuning the probability threshold on the validation PR curve (`0.2298` vs default `0.50`) nearly doubles Recall from **`16.40%` to `32.44%`** (`F1 0.2596 → 0.3531`, Precision `38.74%`), and flagging the **top 20% highest-risk orders** captures **`48.00%`** of all 1–2 star reviews (`2.40x` lift).
+- **Multi-Item Fulfillment Bottleneck:** Permutation importance and HC3 robust OLS (`-0.34★` per extra item) revealed that multi-item orders (`item_qty`, `0.0729` AUC drop) are the #1 non-linear driver of low reviews. Even on **on-time deliveries**, `office_furniture` (`2.01` avg items/order) averages only `3.62★`, compared to `4.60★` for on-time `books_general_interest`.
 - **EMI Confounding Check:** Raw comparisons showed slightly lower ratings on EMI orders (`4.12★` vs `4.22★`), but controlling for late delivery, lead time, order value, and item count in an HC3 OLS model shrank the EMI coefficient by over two-thirds (`-0.0969` → `-0.0317`), showing fulfillment complexity on large orders—not installment payments—drives lower ratings.
 - **Right-Censoring Cohort Check:** Restricting retention analysis to buyers with at least 180 days of observation (`n = 55,523`) confirms that a delayed first delivery reduces repeat conversion (`4.04%` on-time vs `3.19%` late, `p = 0.0068`).
 - **Seller SLA Concentration:** Across `2,970` active delivered sellers (`425` with `>= 50` orders), the worst high-volume sellers experience **`25.0%–30.14%` late delivery rates** (nearly 4x the `8.11%` marketplace average), dragging their ratings down to `3.03★–3.14★` (`sql/05_seller_sla_and_cohort_heatmap.sql`).
@@ -39,12 +42,12 @@ E-commerce marketplaces often grow top-line GMV while quietly losing long-term v
 
 ## Interactive Power BI Dashboard & Visuals
 
-### Power BI Desktop Project (`.pbip`)
-Open [`powerbi/Olist_Executive_Dashboard.pbip`](powerbi/Olist_Executive_Dashboard.pbip) directly in Power BI Desktop (no preview flags required). The report includes 3 pages (**Executive Overview**, **Category & SLA Risk**, **EMI & Retention**), a `DimDate` + `FactOrders` semantic model, and custom DAX measures (`DIVIDE`, `VAR ... RETURN`).
+### Power BI Desktop Project (`.pbip` — Portable Parameterized Refresh)
+Open [`powerbi/Olist_Executive_Dashboard.pbip`](powerbi/Olist_Executive_Dashboard.pbip) in Power BI Desktop and set the `DataFolderPath` parameter (**Home → Transform data → Edit parameters**, see [`powerbi/HOW_TO_OPEN_IN_POWER_BI.md`](powerbi/HOW_TO_OPEN_IN_POWER_BI.md)). The report includes 3 pages (**Executive Overview**, **Category & SLA Risk**, **EMI & Retention**), a `DimDate` + `FactOrders` semantic model, and custom DAX measures (`DIVIDE`, `VAR ... RETURN`) with **zero hardcoded local paths**.
 
 ![Power BI Executive Overview Dashboard Preview](powerbi/dashboard_preview.png)
 
-### Key Analytical Charts (300 DPI)
+### Analytical Chart Gallery (7 High-DPI Charts — Reproduced via `src/generate_charts.py`)
 | Delivery Delay Cliff (`7.02x` 1-Star Risk) | Credit Card EMI Impact (`1.96x` AOV Lift) |
 | :---: | :---: |
 | ![Delivery Delay vs Review Score](images/02_delivery_delay_vs_review_score.png) | ![EMI Installments Impact](images/05_emi_installments_impact.png) |
@@ -57,24 +60,22 @@ Open [`powerbi/Olist_Executive_Dashboard.pbip`](powerbi/Olist_Executive_Dashboar
 | :---: | :---: |
 | ![RFM Customer Segmentation](images/07_rfm_customer_segments.png) | ![Regional Logistics Friction](images/06_regional_logistics_and_review.png) |
 
+| Customer Repeat Retention & LTV Multiplier (`1.92x` LTV) |
+| :---: |
+| ![Repeat Buyer LTV and Category Retention](images/04_repeat_buyer_and_retention.png) |
+
 ---
 
 ## Data Modeling & SQL Architecture
 
 ```mermaid
 flowchart LR
-    RAW["data/raw/ (9 Olist CSVs)"] --> ETL["DuckDB ETL + PII Hashing
-(src/clean_data.py)"]
-    ETL --> STAR["10-Table Star Schema
-(5 Dims + 5 Facts, R$ 0.00 Diff)"]
-    STAR --> SQL["sql/ (5 SQL Modules:
-Star Schema, Window, Pareto, RFM)"]
-    STAR --> EDA["src/eda_analysis.py
-(SciPy, HC3 OLS, RFM & Temporal ML)"]
-    EDA --> NB["notebooks/01_eda_and_modeling.ipynb
-(Executed with Inline Plots)"]
-    EDA --> BI["powerbi/ (.pbip) + excel/ (.xlsx)
-+ images/ (6 Charts) + reports/"]
+    RAW["data/raw/ (9 Olist CSVs)"] --> ETL["DuckDB ETL + PII Hashing\n(src/clean_data.py)"]
+    ETL --> STAR["10-Table Star Schema\n(5 Dims + 5 Facts, R$ 0.00 Diff)"]
+    STAR --> SQL["sql/ (5 SQL Modules:\nStar Schema, Window, Pareto, RFM, Seller SLA)"]
+    STAR --> EDA["src/eda_analysis.py\n(SciPy, HC3 OLS, RFM & Diagnostic ML)"]
+    EDA --> NB["notebooks/01_eda_and_modeling.ipynb\n(Executed with Inline Plots)"]
+    EDA --> BI["powerbi/ (.pbip) + excel/ (.xlsx)\n+ images/ (7 Charts) + reports/"]
 ```
 
 - **Fan-Out Prevention:** `547` orders contain multiple review rows and `780` orders span multiple categories. Reviews are deduplicated to the latest record via `ROW_NUMBER()`, category revenue is aggregated at item grain (`fact_order_items`), and cross-grain GMV reconciles to **R$ 0.00**.
@@ -90,21 +91,26 @@ olist-ecommerce-analytics/
 ├── LICENSE                                   # MIT License
 ├── requirements.txt                          # Python dependencies
 ├── .gitignore                                # Excludes raw/large CSVs and local caches
+├── .github/workflows/ci.yml                  # Automated pytest CI on push & PR
 ├── data/
 │   ├── README.md                             # Kaggle download instructions
 │   └── processed/state/                      # Summary JSON metrics (raw/star CSVs gitignored)
 ├── sql/                                      # 5 commented SQL modules (Star Schema, Window, Pareto, RFM, Seller SLA & Cohort Matrix)
-├── src/                                      # Reproducible Python pipeline (clean, eda, charts, excel)
+├── src/                                      # Modular Python pipeline (clean, eda, charts, excel)
+├── tests/
+│   └── test_pipeline.py                      # Automated pytest verification suite
 ├── notebooks/
 │   └── 01_eda_and_modeling.ipynb             # Executed Jupyter Notebook with inline charts
 ├── powerbi/
-│   ├── Olist_Executive_Dashboard.pbip        # 3-page Power BI Desktop Project + TMDL + Retina theme
+│   ├── Olist_Executive_Dashboard.pbip        # 3-page Power BI Desktop Project (DataFolderPath parameterized)
+│   ├── HOW_TO_OPEN_IN_POWER_BI.md            # Parameter setup & refresh guide
 │   ├── dashboard_preview.png                 # Dashboard preview image
 │   └── docs/                                 # Star Schema ERD, DAX measures, Power Query M, Mobile guide
 ├── excel/
 │   └── Olist_Executive_Workbook.xlsx         # 8-tab formatted Excel workbook with live formulas
 ├── reports/
-│   ├── EXECUTIVE_REPORT.md                   # Executive report (Bangla)
+│   ├── EXECUTIVE_REPORT.md                   # English Executive Report (zero-code, verified)
+│   ├── EXECUTIVE_REPORT_BN.md                # Bangla Executive Report
 │   └── DATA_QUALITY_NOTES.md                 # Data cleaning rules & cross-grain reconciliation
 └── images/                                   # 7 high-DPI (300 DPI) dark-mode PNG charts
 ```
@@ -118,19 +124,20 @@ olist-ecommerce-analytics/
    pip install -r requirements.txt
    ```
 2. **Download the raw dataset:** Place the 9 Olist CSVs from Kaggle (see [`data/README.md`](data/README.md)) inside `data/raw/`.
-3. **Run the end-to-end pipeline:**
+3. **Run the end-to-end pipeline & tests:**
    ```powershell
    python src/clean_data.py
    python src/eda_analysis.py
    python src/generate_charts.py
    python src/build_excel_workbook.py
+   pytest -v
    ```
 4. **Explore deliverables:**
    - **Notebook:** [`notebooks/01_eda_and_modeling.ipynb`](notebooks/01_eda_and_modeling.ipynb)
    - **SQL Suite:** [`sql/`](sql/) (`01_star_schema_views.sql` – `05_seller_sla_and_cohort_heatmap.sql`)
-   - **Power BI:** Open [`powerbi/Olist_Executive_Dashboard.pbip`](powerbi/Olist_Executive_Dashboard.pbip) in Power BI Desktop and click **Refresh**
+   - **Power BI:** Open [`powerbi/Olist_Executive_Dashboard.pbip`](powerbi/Olist_Executive_Dashboard.pbip), update `DataFolderPath` via **Home → Transform data → Edit parameters**, and click **Refresh**
    - **Excel:** [`excel/Olist_Executive_Workbook.xlsx`](excel/Olist_Executive_Workbook.xlsx)
-   - **Reports:** [`reports/EXECUTIVE_REPORT.md`](reports/EXECUTIVE_REPORT.md) and [`reports/DATA_QUALITY_NOTES.md`](reports/DATA_QUALITY_NOTES.md)
+   - **Reports:** [`reports/EXECUTIVE_REPORT.md`](reports/EXECUTIVE_REPORT.md) (English), [`reports/EXECUTIVE_REPORT_BN.md`](reports/EXECUTIVE_REPORT_BN.md) (Bangla), and [`reports/DATA_QUALITY_NOTES.md`](reports/DATA_QUALITY_NOTES.md)
 
 ---
 

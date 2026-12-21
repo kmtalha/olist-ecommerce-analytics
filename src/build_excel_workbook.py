@@ -497,7 +497,7 @@ def build_workbook() -> Path:
     add_title(
         ws_s,
         "Inferential Hypothesis Tests (SciPy) & Predictive Models (Scikit-Learn)",
-        "All 10 hypothesis tests verified at alpha = 0.05 + held-out 20% test set evaluation (n = 19,165)",
+        "All 12 hypothesis tests verified at alpha = 0.05 + out-of-time temporal holdout evaluation (n = 25,242)",
     )
     ws_s.append([])
     ws_s.append(["Test Type", "Hypothesis / Comparison", "Statistic", "p-Value", "Significant (alpha=0.05)"])
@@ -511,16 +511,24 @@ def build_workbook() -> Path:
     ws_s.append([])
     pm = data["predictive_metrics"]
     cls = pm["low_review_classifier"]
-    ws_s.append(["Predictive Model Evaluation (80/20 Stratified Split)"])
+    lr = pm["logistic_regression_baseline"]
+    ws_s.append(["Post-Delivery Diagnostic Risk Model (Out-of-Time Temporal Split: Test >= 2018-05-01)"])
     ws_s.cell(ws_s.max_row, 1).font = SUB_FONT
     ws_s.append(["Model / Target", "Metric", "Test Value"])
     m_head = ws_s.max_row
     for row_data in [
+        ("LogisticRegression Baseline (1-2 Star Risk)", "ROC-AUC", lr["roc_auc"]),
+        ("LogisticRegression Baseline (1-2 Star Risk)", "PR-AUC (Baseline 0.10)", lr["pr_auc"]),
+        ("LogisticRegression Baseline (1-2 Star Risk)", "PR-Tuned F1 Score", lr["tuned_f1_score"]),
+        ("LogisticRegression Baseline (1-2 Star Risk)", "Top-20% Risk Capture (%)", lr["top_20pct_risk_capture_pct"]),
         ("HistGradientBoostingClassifier (1-2 Star Risk)", "ROC-AUC", cls["roc_auc"]),
-        ("HistGradientBoostingClassifier (1-2 Star Risk)", "Accuracy (%)", cls["accuracy_pct"]),
-        ("HistGradientBoostingClassifier (1-2 Star Risk)", "Precision (%)", cls["precision_pct"]),
-        ("HistGradientBoostingClassifier (1-2 Star Risk)", "Recall (%)", cls["recall_pct"]),
-        ("HistGradientBoostingClassifier (1-2 Star Risk)", "F1 Score", cls["f1_score"]),
+        ("HistGradientBoostingClassifier (1-2 Star Risk)", "PR-AUC (3.10x Lift)", cls["pr_auc"]),
+        ("HistGradientBoostingClassifier (1-2 Star Risk)", "PR-Tuned Threshold", cls["tuned_threshold"]),
+        ("HistGradientBoostingClassifier (1-2 Star Risk)", "Tuned Accuracy (%)", cls["tuned_accuracy_pct"]),
+        ("HistGradientBoostingClassifier (1-2 Star Risk)", "Tuned Precision (%)", cls["tuned_precision_pct"]),
+        ("HistGradientBoostingClassifier (1-2 Star Risk)", "Tuned Recall (%)", cls["tuned_recall_pct"]),
+        ("HistGradientBoostingClassifier (1-2 Star Risk)", "Tuned F1 Score", cls["tuned_f1_score"]),
+        ("HistGradientBoostingClassifier (1-2 Star Risk)", "Top-20% Risk Capture (%)", cls["top_20pct_risk_capture_pct"]),
         ("HistGradientBoostingRegressor (Review Score 1-5)", "MAE", pm["mae"]),
         ("HistGradientBoostingRegressor (Review Score 1-5)", "RMSE", pm["rmse"]),
         ("HistGradientBoostingRegressor (Review Score 1-5)", "R-Squared (R2)", pm["r2"]),

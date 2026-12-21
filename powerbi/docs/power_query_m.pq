@@ -1,15 +1,15 @@
 // ============================================================================
 // Olist Brazilian E-Commerce — Power Query (M) Data Ingestion Scripts
-// Update `pBaseFolder` parameter once to point to your local project root.
+// Update `DataFolderPath` parameter once to point to your local `data\processed` folder.
 // ============================================================================
 
-// Parameter: pBaseFolder
-"F:\data Science 2026 all in one\olist-ecommerce-analytics\data\processed" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+// Parameter: DataFolderPath
+"C:\path\to\olist-ecommerce-analytics\data\processed" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 
 // Query 1: FactOrders (Primary Delivered Orders Table)
 let
     Source = Csv.Document(
-        File.Contents(pBaseFolder & "\cleaned_data.csv"),
+        File.Contents(DataFolderPath & "\cleaned_data.csv"),
         [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]
     ),
     PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
@@ -51,7 +51,7 @@ in
 // Query 2: DimProducts (Star Schema Product Dimension)
 let
     Source = Csv.Document(
-        File.Contents(pBaseFolder & "\star_schema\dim_products.csv"),
+        File.Contents(DataFolderPath & "\star_schema\dim_products.csv"),
         [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]
     ),
     PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
@@ -73,7 +73,7 @@ in
 // Query 3: FactOrderItems (Item-Level Fact for Exact Category Revenue)
 let
     Source = Csv.Document(
-        File.Contents(pBaseFolder & "\star_schema\fact_order_items.csv"),
+        File.Contents(DataFolderPath & "\star_schema\fact_order_items.csv"),
         [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]
     ),
     PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),

@@ -293,7 +293,7 @@ table FactOrders
 		mode: import
 		source =
 				let
-					Source = Csv.Document(File.Contents("F:\data Science 2026 all in one\olist-ecommerce-analytics\data\processed\cleaned_data.csv"), [Delimiter=",", Columns=27, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Source = Csv.Document(File.Contents(DataFolderPath & "\cleaned_data.csv"), [Delimiter=",", Columns=27, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"order_purchase_date", type datetime}, {"order_id", type text}, {"customer_id", type text}, {"customer_unique_id", type text}, {"customer_zip_code_prefix", type text}, {"customer_city", type text}, {"customer_state", type text}, {"customer_region", type text}, {"product_category_group", type text}, {"product_category_en", type text}, {"payment_type", type text}, {"installment_tier", type text}, {"delivery_status", type text}, {"buyer_segment", type text}, {"month_completeness", type text}, {"order_month", type text}, {"net_revenue", type number}, {"item_revenue", type number}, {"freight_value", type number}, {"payment_value", type number}, {"item_qty", Int64.Type}, {"review_score", type number}, {"late_delivery_rate", type number}, {"delivery_delay_avg", type number}, {"delivery_lead_time_avg", type number}, {"installments_avg", Int64.Type}, {"freight_ratio_pct", type number}})
 				in

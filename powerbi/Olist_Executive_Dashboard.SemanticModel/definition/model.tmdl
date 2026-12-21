@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-	annotation PBI_QueryOrder = ["FactOrders"]
+	annotation PBI_QueryOrder = ["DataFolderPath", "FactOrders"]
 
 ref table FactOrders
 ref table DimDate

@@ -1,0 +1,6 @@
+expression DataFolderPath = "C:\path\to\olist-ecommerce-analytics\data\processed" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4b7d9e12-8a3f-4c21-9b5e-1c3a5f7e9d01
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text

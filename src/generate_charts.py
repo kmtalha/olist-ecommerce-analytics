@@ -1,8 +1,8 @@
 """
 High-DPI Executive Charts Generator — Boardroom Dark Mode (300 DPI)
 
-Reads strictly from `./analysis/state/03_eda_summary.json` and saves 6 publication-grade
-Executive Dark Mode charts into `./analysis/charts/` matching the Power BI `dark` theme.
+Reads strictly from `data/processed/state/03_eda_summary.json` and saves all 7 publication-grade
+Executive Dark Mode charts into `images/` matching the Power BI `dark` theme.
 
 Usage:
     python src/generate_charts.py
@@ -488,6 +488,65 @@ def chart_06_regional_logistics(data: dict) -> None:
     plt.close()
 
 
+def chart_07_rfm_segments(data: dict) -> None:
+    segs = data["rfm_segmentation"]["segments"][::-1]
+    names = [s["segment"] for s in segs]
+    rev_sh = [s["revenue_share_pct"] for s in segs]
+    cust_sh = [s["customer_share_pct"] for s in segs]
+    ltvs = [s["avg_monetary_brl"] for s in segs]
+    revs = [s["avg_review_score"] for s in segs]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.2, 5.8), dpi=300)
+    style_axes(ax1)
+    style_axes(ax2)
+    ax1.grid(axis="y", visible=False)
+    ax2.grid(axis="y", visible=False)
+    ax1.grid(axis="x", color=GRID_COL, linestyle="--", linewidth=0.8)
+    ax2.grid(axis="x", color=GRID_COL, linestyle="--", linewidth=0.8)
+
+    y = np.arange(len(names))
+    h = 0.36
+    b1 = ax1.barh(y + h / 2, rev_sh, height=h, color=[ORANGE if n == "At-Risk High-Value" else CYAN for n in names], alpha=0.92, label="GMV Share (%)")
+    b2 = ax1.barh(y - h / 2, cust_sh, height=h, color=SLATE_BAR, alpha=0.90, label="Customer Share (%)")
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(names, fontsize=9.3, color=TEXT_MAIN)
+    ax1.xaxis.set_major_formatter(mtick.PercentFormatter())
+    ax1.set_xlim(0, 50)
+    ax1.set_xlabel("Share of Total (%)", fontweight="bold")
+    ax1.set_title("RFM Share: Revenue Concentration vs. Buyer Count", color=TEXT_MAIN, pad=10)
+    for b in b1:
+        w = b.get_width()
+        ax1.text(w + 0.7, b.get_y() + b.get_height() / 2, f"{w:.1f}%", va="center", fontsize=8.2, fontweight="bold", color=TEXT_MAIN)
+    for b in b2:
+        w = b.get_width()
+        ax1.text(w + 0.7, b.get_y() + b.get_height() / 2, f"{w:.1f}%", va="center", fontsize=8.0, color=TEXT_MUTED)
+    ax1.legend(loc="lower right", fontsize=8.6)
+
+    ltv_cols = [EMERALD if n == "Champions" else (ORANGE if n == "At-Risk High-Value" else CYAN) for n in names]
+    bars2 = ax2.barh(y, ltvs, height=0.58, color=ltv_cols, alpha=0.92)
+    ax2.set_yticks(y)
+    ax2.set_yticklabels([""] * len(names))
+    ax2.set_xlim(0, max(ltvs) * 1.36)
+    ax2.set_xlabel("Average Customer Lifetime Value (BRL)", fontweight="bold")
+    ax2.set_title("Average LTV & Satisfaction by RFM Segment", color=TEXT_MAIN, pad=10)
+    for b, ltv, sc in zip(bars2, ltvs, revs):
+        col = ROSE if sc <= 4.05 else TEXT_MAIN
+        ax2.text(ltv + 7, b.get_y() + b.get_height() / 2, f"R$ {ltv:.2f}  ({sc:.2f}★)", va="center", fontsize=8.5, fontweight="bold", color=col)
+
+    fig.suptitle(
+        "RFM SEGMENTATION  |  At-Risk High-Value Buyers Hold 40.04% of GMV (R$ 6.17M) With Lowest Satisfaction",
+        fontsize=13.5, fontweight="bold", color=TEXT_MAIN, x=0.03, ha="left", y=0.96,
+    )
+    fig.text(
+        0.03, 0.905,
+        "Snapshot: 2018-08-30 (n = 93,358 unique buyers)  •  Champions (1.06%) reach R$ 372.56 LTV & 4.28★ vs. At-Risk High-Value (22.16%) at 4.04★",
+        fontsize=9.1, color=TEXT_MUTED, ha="left",
+    )
+    plt.tight_layout(rect=[0.01, 0.02, 0.99, 0.87])
+    plt.savefig(CHARTS_DIR / "07_rfm_customer_segments.png", dpi=300, facecolor=CANVAS_BG)
+    plt.close()
+
+
 def main() -> None:
     CHARTS_DIR.mkdir(parents=True, exist_ok=True)
     data = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
@@ -497,6 +556,7 @@ def main() -> None:
     chart_04_repeat_buyers(data)
     chart_05_emi_impact(data)
     chart_06_regional_logistics(data)
+    chart_07_rfm_segments(data)
     created = sorted(p.name for p in CHARTS_DIR.glob("*.png"))
     print(json.dumps({"status": "success", "theme": "executive_dark", "charts_created": created}, indent=2))
 

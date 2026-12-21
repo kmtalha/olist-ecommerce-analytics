@@ -1685,10 +1685,12 @@
     }
   ],
   "predictive_metrics": {
-    "model": "HistGradientBoosting (Out-of-Time Temporal Split + Permutation Importance)",
-    "split_strategy": "Temporal (Train < 2018-05-01, Test >= 2018-05-01)",
+    "model": "Post-Delivery Diagnostic Risk Model (HistGradientBoosting vs LogisticRegression Baseline)",
+    "framing": "Post-delivery diagnostic / root-cause risk model (not checkout-time prediction; delivery_delay_avg and delivery_lead_time_avg are observed post-delivery)",
+    "split_strategy": "Temporal (Train < 2018-05-01, Validation 2018-03..04 for PR-threshold tuning, Test >= 2018-05-01)",
     "sample_size": 95824,
     "train_size": 70582,
+    "validation_size": 13700,
     "test_size": 25242,
     "numeric_vifs": {
       "delivery_delay_avg": 1.63,
@@ -1699,16 +1701,36 @@
       "installments_avg": 1.15
     },
     "max_vif": 1.67,
+    "logistic_regression_baseline": {
+      "target": "review_score <= 2 (1-2 Star Risk)",
+      "roc_auc": 0.6693,
+      "pr_auc": 0.2444,
+      "pr_auc_lift_vs_baseline": 2.44,
+      "tuned_threshold": 0.2437,
+      "tuned_accuracy_pct": 89.25,
+      "tuned_precision_pct": 41.64,
+      "tuned_recall_pct": 18.65,
+      "tuned_f1_score": 0.2577,
+      "top_20pct_risk_capture_pct": 43.68,
+      "top_20pct_capture_lift": 2.18
+    },
     "low_review_classifier": {
       "target": "review_score <= 2 (1-2 Star Risk)",
       "test_positive_base_rate_pct": 10.0,
+      "default_0_5_accuracy_pct": 90.65,
+      "default_0_5_precision_pct": 62.35,
+      "default_0_5_recall_pct": 16.4,
+      "default_0_5_f1_score": 0.2596,
       "roc_auc": 0.6898,
       "pr_auc": 0.3104,
       "pr_auc_lift_vs_baseline": 3.1,
-      "accuracy_pct": 90.65,
-      "precision_pct": 62.35,
-      "recall_pct": 16.4,
-      "f1_score": 0.2596,
+      "tuned_threshold": 0.2298,
+      "tuned_accuracy_pct": 88.11,
+      "tuned_precision_pct": 38.74,
+      "tuned_recall_pct": 32.44,
+      "tuned_f1_score": 0.3531,
+      "top_20pct_risk_capture_pct": 48.0,
+      "top_20pct_capture_lift": 2.4,
       "permutation_importance_top6": [
         {
           "feature": "item_qty",
