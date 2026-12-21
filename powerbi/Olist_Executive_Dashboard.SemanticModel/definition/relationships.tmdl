@@ -1,0 +1,4 @@
+relationship 11b264e5-5ef8-4bc9-a5e2-b05a3174bcec
+	fromColumn: FactOrders.order_purchase_date
+	toColumn: DimDate.Date
+	crossFilteringBehavior: oneDirection

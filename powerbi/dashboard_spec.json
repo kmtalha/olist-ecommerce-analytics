@@ -1,0 +1,160 @@
+{
+  "company": "Olist Brazil",
+  "title": "Olist Brazil — Commercial, SLA & Retention Intelligence",
+  "subtitle": "Delivered GMV, Delivery Delay Risk, Category Portfolio & Credit Card EMI Engine",
+  "palette": "dark",
+  "measures": [
+    {
+      "name": "Delivered GMV",
+      "expression": "SUM(FactOrders[net_revenue])",
+      "format": "#,0.00",
+      "icon": "revenue"
+    },
+    {
+      "name": "Delivered Orders",
+      "expression": "DISTINCTCOUNT(FactOrders[order_id])",
+      "format": "#,0",
+      "icon": "orders"
+    },
+    {
+      "name": "Average Order Value",
+      "expression": "DIVIDE(SUM(FactOrders[net_revenue]), DISTINCTCOUNT(FactOrders[order_id]), 0)",
+      "format": "#,0.00",
+      "icon": "trend"
+    },
+    {
+      "name": "Late Delivery %",
+      "expression": "AVERAGE(FactOrders[late_delivery_rate])",
+      "format": "0.0%",
+      "icon": "alert"
+    },
+    {
+      "name": "Avg Review Score",
+      "expression": "AVERAGE(FactOrders[review_score])",
+      "format": "0.00",
+      "icon": "check"
+    },
+    {
+      "name": "Avg Lead Time (Days)",
+      "expression": "AVERAGE(FactOrders[delivery_lead_time_avg])",
+      "format": "0.0",
+      "icon": "trend"
+    },
+    {
+      "name": "Unique Buyers",
+      "expression": "DISTINCTCOUNT(FactOrders[customer_unique_id])",
+      "format": "#,0",
+      "icon": "orders"
+    },
+    {
+      "name": "Repeat Buyer Rate %",
+      "expression": "VAR _T = SUMMARIZE(FactOrders, FactOrders[customer_unique_id], \"OrdCnt\", DISTINCTCOUNT(FactOrders[order_id])) RETURN DIVIDE(COUNTROWS(FILTER(_T, [OrdCnt] >= 2)), DISTINCTCOUNT(FactOrders[customer_unique_id]), 0)",
+      "format": "0.0%",
+      "icon": "trend"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Executive Overview",
+      "layout": "kpis_2charts_slicer",
+      "visuals": [
+        {"type": "card", "measure": "Delivered GMV", "icon": "revenue"},
+        {"type": "card", "measure": "Delivered Orders", "icon": "orders"},
+        {"type": "card", "measure": "Late Delivery %", "icon": "alert"},
+        {"type": "card", "measure": "Avg Review Score", "icon": "check"},
+        {
+          "type": "combo",
+          "title": "Monthly Delivered GMV & Late Delivery %",
+          "category": "DimDate.YearMonth",
+          "column_measure": "Delivered GMV",
+          "line_measure": "Late Delivery %"
+        },
+        {
+          "type": "bar",
+          "title": "Top 10 Product Categories by Delivered GMV",
+          "category": "product_category_group",
+          "measure": "Delivered GMV",
+          "top_n": 10
+        },
+        {
+          "type": "slicer",
+          "title": "Filter by Brazil Region",
+          "column": "customer_region"
+        }
+      ]
+    },
+    {
+      "name": "Category & SLA Risk",
+      "layout": "top2_bottom1",
+      "visuals": [
+        {
+          "type": "scatter",
+          "title": "Category Portfolio: GMV vs. Avg Review Score (Bubble = Orders)",
+          "details": "product_category_group",
+          "x_measure": "Delivered GMV",
+          "y_measure": "Avg Review Score",
+          "size_measure": "Delivered Orders"
+        },
+        {
+          "type": "combo",
+          "title": "Delivery SLA Impact: Orders vs. Avg Review Score",
+          "category": "delivery_status",
+          "column_measure": "Delivered Orders",
+          "line_measure": "Avg Review Score"
+        },
+        {
+          "type": "matrix",
+          "title": "Category Commercial, Logistics & Satisfaction Scorecard",
+          "rows": "product_category_group",
+          "measures": [
+            "Delivered GMV",
+            "Delivered Orders",
+            "Average Order Value",
+            "Late Delivery %",
+            "Avg Lead Time (Days)",
+            "Avg Review Score"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EMI & Retention",
+      "layout": "2x2",
+      "visuals": [
+        {
+          "type": "combo",
+          "title": "Installment Tiers: Delivered GMV vs. AOV Lift",
+          "category": "installment_tier",
+          "column_measure": "Delivered GMV",
+          "line_measure": "Average Order Value"
+        },
+        {
+          "type": "treemap",
+          "title": "Delivered GMV Share by Payment Method",
+          "category": "payment_type",
+          "measure": "Delivered GMV"
+        },
+        {
+          "type": "bar",
+          "title": "Top 10 Brazil States by Delivered GMV",
+          "category": "customer_state",
+          "measure": "Delivered GMV",
+          "top_n": 10
+        },
+        {
+          "type": "matrix",
+          "title": "Regional Logistics, Retention & Satisfaction Matrix",
+          "rows": "customer_region",
+          "measures": [
+            "Delivered GMV",
+            "Average Order Value",
+            "Late Delivery %",
+            "Avg Lead Time (Days)",
+            "Avg Review Score",
+            "Repeat Buyer Rate %"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+-- ============================================================================
+-- Olist Brazilian E-Commerce — Production DAX Measures Library
+-- Standards: DIVIDE() safe division, VAR ... RETURN, dedicated DimDate table
+-- ============================================================================
+
+-- 1. Core Revenue & Volume Measures
+Total Delivered GMV =
+SUM ( FactOrders[net_revenue] )
+
+Total Item Revenue =
+SUM ( FactOrders[item_revenue] )
+
+Total Freight Revenue =
+SUM ( FactOrders[freight_value] )
+
+Total Delivered Orders =
+DISTINCTCOUNT ( FactOrders[order_id] )
+
+Total Unique Buyers =
+DISTINCTCOUNT ( FactOrders[customer_unique_id] )
+
+Average Order Value (AOV) =
+VAR _GMV = [Total Delivered GMV]
+VAR _Orders = [Total Delivered Orders]
+RETURN
+    DIVIDE ( _GMV, _Orders, 0 )
+
+Freight Share % =
+VAR _Freight = [Total Freight Revenue]
+VAR _GMV = [Total Delivered GMV]
+RETURN
+    DIVIDE ( _Freight, _GMV, 0 )
+
+-- 2. Delivery SLA & Review Impact Measures
+Avg Review Score =
+AVERAGE ( FactOrders[review_score] )
+
+Late Delivery Rate % =
+VAR _LateOrders =
+    CALCULATE (
+        COUNTROWS ( FactOrders ),
+        FactOrders[delivery_status] = "Delayed"
+    )
+VAR _DatedOrders =
+    CALCULATE (
+        COUNTROWS ( FactOrders ),
+        FactOrders[delivery_status] <> "Missing Date"
+    )
+RETURN
+    DIVIDE ( _LateOrders, _DatedOrders, 0 )
+
+On-Time Avg Review =
+CALCULATE (
+    AVERAGE ( FactOrders[review_score] ),
+    FactOrders[delivery_status] = "On-Time / Early"
+)
+
+Delayed Avg Review =
+CALCULATE (
+    AVERAGE ( FactOrders[review_score] ),
+    FactOrders[delivery_status] = "Delayed"
+)
+
+Review Score Penalty (Late vs On-Time) =
+VAR _OnTime = [On-Time Avg Review]
+VAR _Delayed = [Delayed Avg Review]
+RETURN
+    _Delayed - _OnTime
+
+One-Star Review Rate % =
+VAR _OneStar =
+    CALCULATE (
+        COUNTROWS ( FactOrders ),
+        FactOrders[review_score] = 1
+    )
+VAR _Reviewed =
+    CALCULATE (
+        COUNTROWS ( FactOrders ),
+        NOT ISBLANK ( FactOrders[review_score] )
+    )
+RETURN
+    DIVIDE ( _OneStar, _Reviewed, 0 )
+
+-- 3. Customer Retention / Repeat Buyer Measures (customer_unique_id)
+Repeat Buyers Count =
+VAR _BuyerTable =
+    SUMMARIZE (
+        FactOrders,
+        FactOrders[customer_unique_id],
+        "OrderCnt", DISTINCTCOUNT ( FactOrders[order_id] )
+    )
+RETURN
+    COUNTROWS ( FILTER ( _BuyerTable, [OrderCnt] >= 2 ) )
+
+Repeat Buyer Rate % =
+VAR _Repeat = [Repeat Buyers Count]
+VAR _TotalBuyers = [Total Unique Buyers]
+RETURN
+    DIVIDE ( _Repeat, _TotalBuyers, 0 )
+
+Repeat Buyer Revenue Share % =
+VAR _RepeatRev =
+    CALCULATE (
+        [Total Delivered GMV],
+        FactOrders[buyer_segment] = "Repeat Buyer"
+    )
+RETURN
+    DIVIDE ( _RepeatRev, [Total Delivered GMV], 0 )
+
+Customer Lifetime Value (LTV) =
+DIVIDE ( [Total Delivered GMV], [Total Unique Buyers], 0 )
+
+-- 4. Credit Card EMI / Installment Intelligence Measures
+Credit Card EMI Revenue =
+CALCULATE (
+    [Total Delivered GMV],
+    FactOrders[payment_type] = "credit_card",
+    FactOrders[installments_avg] >= 2
+)
+
+Credit Card EMI Revenue Share % =
+VAR _CCRev =
+    CALCULATE (
+        [Total Delivered GMV],
+        FactOrders[payment_type] = "credit_card"
+    )
+RETURN
+    DIVIDE ( [Credit Card EMI Revenue], _CCRev, 0 )
+
+EMI AOV (2+ Installments) =
+CALCULATE (
+    [Average Order Value (AOV)],
+    FactOrders[payment_type] = "credit_card",
+    FactOrders[installments_avg] >= 2
+)
+
+Full Payment AOV (1x Credit Card) =
+CALCULATE (
+    [Average Order Value (AOV)],
+    FactOrders[payment_type] = "credit_card",
+    FactOrders[installments_avg] = 1
+)
+
+EMI vs 1x AOV Lift % =
+VAR _EMI = [EMI AOV (2+ Installments)]
+VAR _Full = [Full Payment AOV (1x Credit Card)]
+RETURN
+    DIVIDE ( _EMI - _Full, _Full, 0 )
+
+-- 5. Time Intelligence (Requires DimDate Marked as Date Table)
+GMV YTD =
+TOTALYTD ( [Total Delivered GMV], DimDate[Date] )
+
+GMV Prior Month =
+CALCULATE (
+    [Total Delivered GMV],
+    DATEADD ( DimDate[Date], -1, MONTH )
+)
+
+GMV MoM Growth % =
+VAR _Curr = [Total Delivered GMV]
+VAR _Prev = [GMV Prior Month]
+RETURN
+    DIVIDE ( _Curr - _Prev, _Prev, 0 )

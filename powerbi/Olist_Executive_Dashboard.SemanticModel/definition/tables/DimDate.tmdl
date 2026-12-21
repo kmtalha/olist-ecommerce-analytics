@@ -1,0 +1,65 @@
+table DimDate
+	lineageTag: 4a22edbf-7ace-476a-b1d6-663f512ae904
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: ea30b971-dd1e-4265-8569-297f16cb3480
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: ded83ef5-be56-4a6a-954d-9ddc1cc22a59
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 36e2aadf-6898-4cbb-8069-6086b1736867
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthNumber]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthSort
+		dataType: int64
+		formatString: 0
+		lineageTag: 0910434e-91dd-44a0-8127-c3d44884550a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonthSort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		lineageTag: fb19f0db-eb7e-46ad-ad06-64379003a205
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonth]
+		sortByColumn: YearMonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+					CALENDAR(DATE(YEAR(MIN(FactOrders[order_purchase_date])), 1, 1), DATE(YEAR(MAX(FactOrders[order_purchase_date])), 12, 31)),
+					"Year", YEAR([Date]),
+					"MonthNumber", MONTH([Date]),
+					"YearMonthSort", YEAR([Date]) * 100 + MONTH([Date]),
+					"YearMonth", FORMAT([Date], "YYYY-MM")
+				)

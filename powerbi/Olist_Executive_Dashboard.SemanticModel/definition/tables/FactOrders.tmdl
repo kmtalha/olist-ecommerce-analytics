@@ -1,0 +1,304 @@
+table FactOrders
+	lineageTag: eb5f7d7b-2235-4575-a76a-b71014eca5ba
+
+	measure 'Delivered GMV' = SUM(FactOrders[net_revenue])
+		formatString: #,0.00
+		lineageTag: 91d3a844-7d95-4e25-8308-75be8beacf74
+
+	measure 'Delivered Orders' = DISTINCTCOUNT(FactOrders[order_id])
+		formatString: #,0
+		lineageTag: 80e02c4a-977f-43c3-b46c-47aebea809c9
+
+	measure 'Average Order Value' = DIVIDE(SUM(FactOrders[net_revenue]), DISTINCTCOUNT(FactOrders[order_id]), 0)
+		formatString: #,0.00
+		lineageTag: 7ccea813-d606-46e2-827b-d7dad010430a
+
+	measure 'Late Delivery %' = AVERAGE(FactOrders[late_delivery_rate])
+		formatString: 0.0%
+		lineageTag: 89392e25-b3c1-4aab-b0fd-db1cecb6d4e3
+
+	measure 'Avg Review Score' = AVERAGE(FactOrders[review_score])
+		formatString: 0.00
+		lineageTag: 01809f04-31b6-4520-bc75-acb67ce2d4b7
+
+	measure 'Avg Lead Time (Days)' = AVERAGE(FactOrders[delivery_lead_time_avg])
+		formatString: 0.0
+		lineageTag: 2a826bf9-1643-4371-a08f-d7c12c2ab268
+
+	measure 'Unique Buyers' = DISTINCTCOUNT(FactOrders[customer_unique_id])
+		formatString: #,0
+		lineageTag: 8fe46484-60df-43d2-9d96-4045644f0ff4
+
+	measure 'Repeat Buyer Rate %' = VAR _T = SUMMARIZE(FactOrders, FactOrders[customer_unique_id], "OrdCnt", DISTINCTCOUNT(FactOrders[order_id])) RETURN DIVIDE(COUNTROWS(FILTER(_T, [OrdCnt] >= 2)), DISTINCTCOUNT(FactOrders[customer_unique_id]), 0)
+		formatString: 0.0%
+		lineageTag: 751d8423-1d04-497e-a4e0-7abe935cfdd9
+
+	measure 'Total Item Revenue' = SUM(FactOrders[item_revenue])
+		formatString: #,0.00
+		lineageTag: 153dfacf-6352-42aa-a4a3-32ef42519d99
+
+	measure 'Total Records' = COUNTROWS(FactOrders)
+		formatString: #,0
+		lineageTag: 7147b66f-6d2f-48ea-a79d-5b1fa3e144c9
+
+	measure 'Freight % of Revenue' = DIVIDE(SUM(FactOrders[freight_value]), SUM(FactOrders[item_revenue]), 0)
+		formatString: 0.0%
+		lineageTag: cf682464-542b-4e6c-822c-a27dad35f3c1
+
+	measure 'Avg Item Revenue' = AVERAGE(FactOrders[item_revenue])
+		formatString: #,0.00
+		lineageTag: b15f2f6b-97b0-4821-a8fd-82d0b24f4906
+
+	measure 'Total Net Revenue' = SUM(FactOrders[net_revenue])
+		formatString: #,0.00
+		lineageTag: 71d95d05-67f4-4fd8-b77b-a3efd3bfad01
+
+	measure 'Total Payment Value' = SUM(FactOrders[payment_value])
+		formatString: #,0.00
+		lineageTag: a01f5e10-d789-4b05-af47-976a4f631f2b
+
+	measure 'Avg Late Delivery Rate' = AVERAGE(FactOrders[late_delivery_rate])
+		formatString: 0.0%
+		lineageTag: fa741c62-9d1b-4fe5-9691-2a063197641e
+
+	column order_purchase_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1a8923c4-9c4a-41e4-b29f-e2b8b88664ac
+		summarizeBy: none
+		sourceColumn: order_purchase_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: f0ff64b5-064b-43bf-b407-82c4d0c61d10
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: a69f5a9d-a8dc-4873-8130-e90e2f574b1a
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: b4179b9e-f4df-465e-9f11-dc9b8f8a0f1b
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_zip_code_prefix
+		dataType: string
+		lineageTag: bc9e6dc2-c181-4203-a29f-d590af6c917b
+		summarizeBy: none
+		sourceColumn: customer_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: b65b1bbb-a109-4b12-807c-45dcd8a9b017
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: 4e386c0e-47be-466b-b6af-6c8651004527
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_region
+		dataType: string
+		lineageTag: 7d040e86-8d31-4540-bd62-9dc2e3a67e94
+		summarizeBy: none
+		sourceColumn: customer_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_group
+		dataType: string
+		lineageTag: 12c77191-7a85-429d-8cdc-b91f63a0ae6b
+		summarizeBy: none
+		sourceColumn: product_category_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_en
+		dataType: string
+		lineageTag: 562bc5fb-a896-4906-a68c-a91e725ca0ea
+		summarizeBy: none
+		sourceColumn: product_category_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: string
+		lineageTag: c22c7e7e-06cf-4751-a136-55f83daa935a
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column installment_tier
+		dataType: string
+		lineageTag: 73efc1fa-0417-4f21-a648-78084720335d
+		summarizeBy: none
+		sourceColumn: installment_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_status
+		dataType: string
+		lineageTag: dfac0704-f0ca-44d5-929a-60f7619b7886
+		summarizeBy: none
+		sourceColumn: delivery_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column buyer_segment
+		dataType: string
+		lineageTag: f2fb6168-a7e0-4cbb-b989-0d78c428a2fd
+		summarizeBy: none
+		sourceColumn: buyer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_completeness
+		dataType: string
+		lineageTag: 5ef5839a-561f-4d34-8ea5-d405dd768aa7
+		summarizeBy: none
+		sourceColumn: month_completeness
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_month
+		dataType: string
+		lineageTag: a59e45d8-79e8-4571-9c7f-17d496c49d1e
+		summarizeBy: none
+		sourceColumn: order_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_revenue
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ef39cc44-9841-498b-b9ee-980f077ee26a
+		summarizeBy: sum
+		sourceColumn: net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_revenue
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 38c25bc7-99f2-4f42-b449-cc55d2a7fedb
+		summarizeBy: sum
+		sourceColumn: item_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 017f5aee-0dca-44c2-a9a6-16f8f08264ab
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4b397582-756e-48a6-adf4-5708e57149b3
+		summarizeBy: sum
+		sourceColumn: payment_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_qty
+		dataType: int64
+		formatString: #,0
+		lineageTag: b9e4ea8c-ddcf-448c-9481-1b84a0cce73a
+		summarizeBy: sum
+		sourceColumn: item_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a332803c-7296-48b7-a786-a9f66f8fa151
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_delivery_rate
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 12efaa06-4d28-49f4-9a5a-1d91f4480d09
+		summarizeBy: sum
+		sourceColumn: late_delivery_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_delay_avg
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bd2d3b6a-46c2-4d06-922f-93a38266f20f
+		summarizeBy: sum
+		sourceColumn: delivery_delay_avg
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_lead_time_avg
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b8c2dd1d-80d4-4b20-b72f-d0c8a73854d7
+		summarizeBy: sum
+		sourceColumn: delivery_lead_time_avg
+
+		annotation SummarizationSetBy = Automatic
+
+	column installments_avg
+		dataType: int64
+		formatString: #,0
+		lineageTag: f6a5d34e-f5b3-4933-b41e-befc10acae61
+		summarizeBy: sum
+		sourceColumn: installments_avg
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_ratio_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 43b32e6e-a5e5-4ac8-93e4-796f24aed684
+		summarizeBy: sum
+		sourceColumn: freight_ratio_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactOrders = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("F:\data Science 2026 all in one\olist-ecommerce-analytics\data\processed\cleaned_data.csv"), [Delimiter=",", Columns=27, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"order_purchase_date", type datetime}, {"order_id", type text}, {"customer_id", type text}, {"customer_unique_id", type text}, {"customer_zip_code_prefix", type text}, {"customer_city", type text}, {"customer_state", type text}, {"customer_region", type text}, {"product_category_group", type text}, {"product_category_en", type text}, {"payment_type", type text}, {"installment_tier", type text}, {"delivery_status", type text}, {"buyer_segment", type text}, {"month_completeness", type text}, {"order_month", type text}, {"net_revenue", type number}, {"item_revenue", type number}, {"freight_value", type number}, {"payment_value", type number}, {"item_qty", Int64.Type}, {"review_score", type number}, {"late_delivery_rate", type number}, {"delivery_delay_avg", type number}, {"delivery_lead_time_avg", type number}, {"installments_avg", Int64.Type}, {"freight_ratio_pct", type number}})
+				in
+					#"Changed Type"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
