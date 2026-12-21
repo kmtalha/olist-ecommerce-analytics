@@ -131,3 +131,9 @@ olist-ecommerce-analytics/
    - **Power BI:** Open [`powerbi/Olist_Executive_Dashboard.pbip`](powerbi/Olist_Executive_Dashboard.pbip) in Power BI Desktop and click **Refresh**
    - **Excel:** [`excel/Olist_Executive_Workbook.xlsx`](excel/Olist_Executive_Workbook.xlsx)
    - **Reports:** [`reports/EXECUTIVE_REPORT.md`](reports/EXECUTIVE_REPORT.md) and [`reports/DATA_QUALITY_NOTES.md`](reports/DATA_QUALITY_NOTES.md)
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
