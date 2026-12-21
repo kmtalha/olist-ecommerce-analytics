@@ -1,0 +1,100 @@
+{
+  "file": "data\\olist_orders_dataset.csv",
+  "engine": "duckdb",
+  "row_count": 99441,
+  "column_count": 8,
+  "columns": [
+    {
+      "name": "order_id",
+      "type": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "distinct_count": 99974,
+      "min": "00010242fe8c5a6d1ba2dd792cb16214",
+      "max": "fffe41c64501cc87c801fd61db3f6244"
+    },
+    {
+      "name": "customer_id",
+      "type": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "distinct_count": 97769,
+      "min": "00012a2ce6f8dcda20d059ce98491703",
+      "max": "ffffe8b65bbe3087b653a978c870db99"
+    },
+    {
+      "name": "order_status",
+      "type": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "distinct_count": 8,
+      "min": "approved",
+      "max": "unavailable"
+    },
+    {
+      "name": "order_purchase_timestamp",
+      "type": "TIMESTAMP",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "distinct_count": 96571,
+      "min": "2016-09-04 21:15:19",
+      "max": "2018-10-17 17:30:18",
+      "avg": "2017-12-31 08:43:12.776581",
+      "q25": "2017-09-12 04:56:52.639989",
+      "q50": "2018-01-19 13:04:31.051412",
+      "q75": "2018-05-04 18:51:28.617233"
+    },
+    {
+      "name": "order_approved_at",
+      "type": "TIMESTAMP",
+      "null_count": 159,
+      "null_pct": 0.16,
+      "distinct_count": 87279,
+      "min": "2016-09-15 12:16:38",
+      "max": "2018-09-03 17:40:06",
+      "avg": "2017-12-31 18:35:24.0988",
+      "q25": "2017-09-12 22:23:15.169752",
+      "q50": "2018-01-20 07:37:31.821183",
+      "q75": "2018-05-05 00:28:06.048472"
+    },
+    {
+      "name": "order_delivered_carrier_date",
+      "type": "TIMESTAMP",
+      "null_count": 1780,
+      "null_pct": 1.79,
+      "distinct_count": 81859,
+      "min": "2016-10-08 10:34:01",
+      "max": "2018-09-11 19:48:28",
+      "avg": "2018-01-04 21:49:48.138278",
+      "q25": "2017-09-17 03:49:50.098261",
+      "q50": "2018-01-24 13:06:35.390005",
+      "q75": "2018-05-08 06:34:12.930114"
+    },
+    {
+      "name": "order_delivered_customer_date",
+      "type": "TIMESTAMP",
+      "null_count": 2963,
+      "null_pct": 2.98,
+      "distinct_count": 93526,
+      "min": "2016-10-11 13:46:32",
+      "max": "2018-10-17 13:22:46",
+      "avg": "2018-01-14 12:09:19.035543",
+      "q25": "2017-09-26 00:48:25.79629",
+      "q50": "2018-02-03 07:29:28.772585",
+      "q75": "2018-05-16 08:17:10.877762"
+    },
+    {
+      "name": "order_estimated_delivery_date",
+      "type": "TIMESTAMP",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "distinct_count": 451,
+      "min": "2016-09-30 00:00:00",
+      "max": "2018-11-12 00:00:00",
+      "avg": "2018-01-24 03:08:37.730111",
+      "q25": "2017-10-03 12:31:03.213167",
+      "q50": "2018-02-14 14:42:11.469044",
+      "q75": "2018-05-26 08:22:15.034204"
+    }
+  ]
+}

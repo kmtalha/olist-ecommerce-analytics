@@ -1,0 +1,79 @@
+{
+  "input_file": "data/olist_orders_dataset.csv (+ 8 relational Olist CSVs)",
+  "output_file": "./analysis/cleaned_data.csv",
+  "star_schema_dir": "./analysis/star_schema/",
+  "rows_before": 99441,
+  "rows_after": 96478,
+  "rows_dropped": 2963,
+  "dropped_pct": 2.98,
+  "dropped_reasons": {
+    "excluded_non_delivered_statuses": 2963,
+    "breakdown_by_status": {
+      "shipped": 1107,
+      "canceled": 625,
+      "unavailable": 609,
+      "invoiced": 314,
+      "processing": 301,
+      "created": 5,
+      "approved": 2
+    },
+    "exact_duplicates": 0,
+    "null_critical_fields": 0
+  },
+  "data_quality_fixes": {
+    "deduplicated_multi_review_orders": 547,
+    "delivered_orders_missing_delivery_date_kept_with_null_delay": 8,
+    "delivered_orders_missing_review_kept_with_null_score": 646,
+    "delivered_orders_missing_payment_imputed_from_net_revenue": 1,
+    "products_missing_category_imputed_uncategorized": 610,
+    "untranslated_portuguese_categories_mapped": 2,
+    "zero_installment_payment_rows_normalized_to_1": 2,
+    "review_comment_pii_redactions": 11
+  },
+  "masked_columns": [
+    "customer_id",
+    "customer_unique_id",
+    "customer_zip_code_prefix",
+    "seller_id",
+    "seller_zip_code_prefix",
+    "review_comment_title (regex scrubbed)",
+    "review_comment_message (regex scrubbed)"
+  ],
+  "pii_salt_mode": "ephemeral",
+  "derived_columns": [
+    "net_revenue",
+    "item_revenue",
+    "freight_ratio_pct",
+    "delivery_lead_time_avg",
+    "delivery_delay_avg",
+    "delivery_status",
+    "late_delivery_rate",
+    "buyer_segment",
+    "installment_tier",
+    "customer_region",
+    "product_category_group",
+    "month_completeness",
+    "order_month"
+  ],
+  "star_schema_tables": {
+    "dim_date": 714,
+    "dim_customers": 99441,
+    "dim_products": 32951,
+    "dim_sellers": 3095,
+    "dim_geolocation": 19015,
+    "fact_orders": 96478,
+    "fact_order_items": 110197,
+    "fact_payments": 100756,
+    "fact_reviews": 95832,
+    "fact_non_delivered_orders": 2963
+  },
+  "assumptions": [
+    "Source directory confirmed as 'data/' (9 Olist CSVs).",
+    "Currency mapped to BRL (R$) overriding default BDT in metrics.yaml.",
+    "Completed order status mapped to 'delivered' (96,478 orders); canceled (625), unavailable (609), and in-flight orders (1,729) excluded from revenue/delivery KPIs and tracked in fact_non_delivered_orders.csv.",
+    "Repeat buyer defined as customer_unique_id with >= 2 distinct delivered order_ids.",
+    "Full timeframe (2016-09 to 2018-10) retained; partial edge months (2016-09/10/12, 2018-09/10) flagged via month_completeness while full active months (2017-01 to 2018-08) are highlighted in trend analysis.",
+    "net_revenue represents Delivered GMV (item_price + freight_value) because Olist does not provide product COGS.",
+    "All customer/seller identifiers and zip prefixes masked via salted SHA-256 with deterministic session salt to maintain Star Schema referential integrity."
+  ]
+}
