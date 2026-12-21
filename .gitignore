@@ -1,0 +1,28 @@
+# Raw & Large Generated CSVs (Reproducible via Kaggle Olist + src/clean_data.py)
+data/raw/*.csv
+data/processed/cleaned_data.csv
+data/processed/star_schema/*.csv
+
+# Local Study Notes & Tooling
+local_notes/
+.agents/
+skills-lock.json
+
+# Python & Local Caches
+.mplcache/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Power BI Local Machine Caches (Keep .pbip, TMDL, report.json & visuals tracked)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/SecurityBindings
+
+# Environment & OS Files
+.env
+.DS_Store
+Thumbs.db
